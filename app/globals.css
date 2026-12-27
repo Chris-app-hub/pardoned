@@ -5,9 +5,18 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-deep: var(--pd-deep);
+  --color-green: var(--pd-green);
+  --color-green-text: var(--pd-green-text);
+  --color-coral: var(--pd-coral);
+  --color-sand: var(--pd-sand);
+  --color-sand-2: var(--pd-sand-2);
+  --color-ink: var(--pd-ink);
+  --color-soft: var(--pd-muted);
+  --font-display: var(--font-bricolage);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-dm-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -51,11 +60,15 @@
 :root {
   --background: oklch(0.985 0.008 80);
   --foreground: oklch(0.13 0 0);
-  --pd-sand: #FAF8F3;
-  --pd-turquoise: #2BBCB4;
-  --pd-coral: #F4845F;
-  --pd-charcoal: #1C1C1E;
-  --pd-muted: #6B6B70;
+  /* PaDonde brand. Roles are in DESIGN.md. */
+  --pd-deep: #0b3d2e;
+  --pd-green: #1d9e75;
+  --pd-green-text: #137052;
+  --pd-coral: #ff6b4a;
+  --pd-sand: #faf6ec;
+  --pd-sand-2: #efe7d3;
+  --pd-ink: #1a1a18;
+  --pd-muted: #5c5c55;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -126,20 +139,63 @@
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground overflow-x-hidden;
-  }
   html {
     @apply font-sans;
-    scroll-behavior: auto !important;
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    background: var(--pd-sand);
+    color: var(--pd-ink);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-bricolage), sans-serif;
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--pd-coral);
+    outline-offset: 3px;
   }
 }
 
-/* Lenis smooth scroll */
-html.lenis { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-stopped { overflow: hidden; }
+/* Hero comes in once on load */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+}
+.rise { animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: var(--d, 0s); }
 
-/* Accent highlight */
-.accent { color: var(--pd-turquoise); }
-.coral { color: var(--pd-coral); }
+/* Postcards drift slowly */
+@keyframes drift {
+  from { transform: rotate(var(--r)) translateY(-8px); }
+  to { transform: rotate(var(--r)) translateY(10px); }
+}
+.drift { animation: drift 6s ease-in-out infinite alternate; }
+
+/* Photo strip: the list is printed twice, so half its width is one loop */
+@keyframes strip { to { transform: translateX(-50%); } }
+.strip { animation: strip 70s linear infinite; }
+.strip-wrap:hover .strip, .strip-wrap:focus-within .strip { animation-play-state: paused; }
+
+/* The dashed route is uncovered from the top as you scroll (Motion.tsx) */
+.route { clip-path: inset(0 0 calc(100% - var(--route, 100%)) 0); }
+
+/* Ticket with two punched notches */
+.ticket {
+  --n: 14px;
+  mask: radial-gradient(circle var(--n) at 0 var(--cut), #0000 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--n) at 100% var(--cut), #0000 98%, #000) right / 51% 100% no-repeat;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise, .drift { animation: none; }
+  .drift { transform: rotate(var(--r)); }
+  .strip { animation: none; }
+  .strip-wrap { overflow-x: auto !important; }
+}

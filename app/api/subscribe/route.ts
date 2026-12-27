@@ -1,43 +1,100 @@
-import { NextRequest, NextResponse } from "next/server";
+import { createHash } from "node:crypto";
+import { NextResponse } from "next/server";
 
-export async function POST(req: NextRequest) {
-  const { email } = await req.json();
+/**
+ * Waitlist signup. Saves the person in Mailchimp with tags, so the launch
+ * offer can be matched to them later:
+ *   waitlist + traveler | business + lang-en | lang-es
+ *
+ * Errors go back as a short code. Mailchimp's own message is only logged,
+ * and never with the person's email.
+ */
 
-  if (!email || typeof email !== "string") {
-    return NextResponse.json({ error: "Email is required" }, { status: 400 });
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+const fail = (code: "invalid_email" | "invalid_name" | "server", status: number) =>
+  NextResponse.json({ error: code }, { status });
+
+export async function POST(req: Request) {
+  let body: Record<string, unknown>;
+  try {
+    body = await req.json();
+  } catch {
+    return fail("invalid_email", 400);
   }
+  if (!body || typeof body !== "object") return fail("invalid_email", 400);
+
+  // Hidden field that people never see. Bots fill it, so pretend it worked.
+  if (body.website) return NextResponse.json({ success: true });
+
+  const email = typeof body.email === "string" ? body.email.trim() : "";
+  if (email.length > 254 || !EMAIL.test(email)) return fail("invalid_email", 400);
+
+  const type = body.type === "business" ? "business" : "traveler";
+  const lang = body.lang === "es" ? "es" : "en";
+  const businessName =
+    typeof body.businessName === "string" ? body.businessName.trim().slice(0, 120) : "";
+  if (type === "business" && !businessName) return fail("invalid_name", 400);
 
   const apiKey = process.env.MAILCHIMP_API_KEY ?? process.env.mailchimp_api_key;
-  const audienceId = process.env.MAILCHIMP_AUDIENCE_ID ?? process.env.mailchimp_audience_id;
-  // Extract datacenter from the API key suffix (e.g. "abc123-us11" → "us11")
+  const listId = process.env.MAILCHIMP_AUDIENCE_ID ?? process.env.mailchimp_audience_id;
+  // The data center is the end of the key: "abc123-us11" -> "us11"
   const dc = apiKey?.split("-").pop();
-
-  if (!apiKey || !audienceId || !dc) {
-    return NextResponse.json({ error: "Server misconfiguration" }, { status: 500 });
+  if (!apiKey || !listId || !dc) {
+    console.error("waitlist: Mailchimp key or audience id is missing");
+    return fail("server", 500);
   }
 
-  const res = await fetch(
-    `https://${dc}.api.mailchimp.com/3.0/lists/${audienceId}/members`,
-    {
-      method: "POST",
-      headers: {
-        Authorization: `apikey ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ email_address: email, status: "subscribed" }),
-    }
-  );
+  const id = createHash("md5").update(email.toLowerCase()).digest("hex");
+  const member = `https://${dc}.api.mailchimp.com/3.0/lists/${listId}/members/${id}`;
+  const call = (url: string, method: string, data: unknown) =>
+    fetch(url, {
+      method,
+      headers: { Authorization: `apikey ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+      signal: AbortSignal.timeout(8000),
+    });
 
-  const data = await res.json();
+  try {
+    // Creates new people and leaves existing ones as they are.
+    let res = await call(member, "PUT", {
+      email_address: email,
+      status_if_new: "subscribed",
+      language: lang,
+    });
+    let data = await res.json();
 
-  if (!res.ok) {
-    // 400 with "Member Exists" is fine — treat it as success
-    if (data.title === "Member Exists") {
-      return NextResponse.json({ success: true });
+    // Someone who left before is asking to come back. Mailchimp only allows
+    // that after they confirm by email ("pending" sends that email).
+    if (res.ok && (data.status === "unsubscribed" || data.status === "archived")) {
+      const status = data.status === "archived" ? "subscribed" : "pending";
+      res = await call(member, "PUT", { email_address: email, status_if_new: status, status });
+      data = await res.json();
     }
-    return NextResponse.json({ error: data.detail ?? "Subscription failed" }, { status: 400 });
+
+    if (!res.ok) {
+      console.error("waitlist: Mailchimp said", res.status, data?.title);
+      return data?.title === "Invalid Resource" ? fail("invalid_email", 400) : fail("server", 502);
+    }
+
+    // "cleaned" means emails to this address bounce.
+    if (data.status === "cleaned") return fail("invalid_email", 400);
+
+    const tags = ["waitlist", type, `lang-${lang}`].map((name) => ({ name, status: "active" }));
+    const extras = [call(`${member}/tags`, "POST", { tags })];
+    if (businessName && type === "business") {
+      extras.push(call(`${member}/notes`, "POST", { note: `Business: ${businessName}` }));
+    }
+    // The signup is already saved, so a failed tag is logged, not shown.
+    for (const r of await Promise.allSettled(extras)) {
+      if (r.status === "rejected" || !r.value.ok) {
+        console.error("waitlist: saved, but a tag or note failed");
+      }
+    }
+
+    return NextResponse.json({ success: true, confirm: data.status === "pending" });
+  } catch (err) {
+    console.error("waitlist: request failed", err instanceof Error ? err.name : "unknown");
+    return fail("server", 502);
   }
-
-  return NextResponse.json({ success: true });
 }
-

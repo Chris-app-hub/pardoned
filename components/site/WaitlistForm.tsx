@@ -1,0 +1,180 @@
+"use client";
+
+import { useId, useRef, useState } from "react";
+import { copy, href, type Lang } from "@/lib/copy";
+import { CONTACT_EMAIL } from "@/lib/offer";
+
+type Who = "traveler" | "business";
+type Status = "idle" | "loading" | "done" | "confirm" | "invalid_email" | "invalid_name" | "server";
+
+interface Props {
+  lang: Lang;
+  /** Set it to lock the form to one kind of person and hide the switch. */
+  only?: Who;
+  submitLabel?: string;
+}
+
+const field =
+  "h-13 w-full rounded-[14px] border-2 border-transparent bg-white px-4 text-ink placeholder:text-[#74746c] focus:border-coral focus:outline-none aria-invalid:border-coral";
+
+/** Always sits on a dark green section. */
+export default function WaitlistForm({ lang, only, submitLabel }: Props) {
+  const t = copy[lang].form;
+  const id = useId();
+  const [who, setWho] = useState<Who>(only ?? "traveler");
+  const [status, setStatus] = useState<Status>("idle");
+  const [copied, setCopied] = useState(false);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (status === "loading") return;
+    const data = new FormData(e.currentTarget);
+    const email = String(data.get("email") ?? "").trim();
+    const businessName = String(data.get("businessName") ?? "").trim();
+
+    if (who === "business" && !businessName) {
+      setStatus("invalid_name");
+      nameRef.current?.focus();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      setStatus("invalid_email");
+      emailRef.current?.focus();
+      return;
+    }
+
+    setStatus("loading");
+    try {
+      const res = await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, type: who, businessName, lang, website: data.get("website") }),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok) setStatus(out.confirm ? "confirm" : "done");
+      else setStatus(out.error === "invalid_email" || out.error === "invalid_name" ? out.error : "server");
+    } catch {
+      setStatus("server");
+    }
+  }
+
+  async function share() {
+    const url = `https://padonde.co${lang === "es" ? "/es" : ""}`;
+    try {
+      if (navigator.share) await navigator.share({ title: "PaDonde", text: t.shareText, url });
+      else {
+        await navigator.clipboard.writeText(`${t.shareText} ${url}`);
+        setCopied(true);
+      }
+    } catch {
+      // They closed the share sheet.
+    }
+  }
+
+  if (status === "done" || status === "confirm") {
+    return (
+      <div role="status" className="rise max-w-md rounded-3xl bg-sand p-6 text-ink">
+        <p className="font-display text-2xl font-bold tracking-tight">{t.okTitle}</p>
+        <p className="mt-2">
+          {status === "confirm" ? t.confirm : who === "business" ? t.okBusiness : t.okTraveler}
+        </p>
+        <button
+          type="button"
+          onClick={share}
+          className="mt-5 min-h-11 cursor-pointer rounded-full bg-deep px-6 font-semibold text-sand transition-transform hover:scale-[1.03] active:scale-[0.98]"
+        >
+          {copied ? t.copied : t.share}
+        </button>
+      </div>
+    );
+  }
+
+  const error =
+    status === "invalid_email" ? t.errEmail : status === "invalid_name" ? t.errName : status === "server" ? t.errServer : null;
+
+  return (
+    <form onSubmit={onSubmit} noValidate className="w-full max-w-md text-left text-sand">
+      {!only && (
+        <fieldset className="mb-3">
+          <legend className="sr-only">{t.legend}</legend>
+          <div className="inline-flex rounded-full bg-black/25 p-1">
+            {(["traveler", "business"] as const).map((w) => (
+              <label
+                key={w}
+                className="relative cursor-pointer rounded-full px-5 py-2 text-[0.9375rem] font-semibold transition-colors has-checked:bg-sand has-checked:text-deep has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-coral"
+              >
+                <input
+                  type="radio"
+                  name="who"
+                  value={w}
+                  checked={who === w}
+                  onChange={() => { setWho(w); setStatus("idle"); }}
+                  className="absolute inset-0 cursor-pointer opacity-0"
+                />
+                {t[w]}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+
+      <div className="flex flex-col gap-3">
+        {who === "business" && (
+          <div>
+            <label htmlFor={`${id}-name`} className="mb-1 block text-[0.9375rem] font-semibold">{t.businessName}</label>
+            <input
+              ref={nameRef}
+              id={`${id}-name`}
+              name="businessName"
+              autoComplete="organization"
+              maxLength={120}
+              placeholder={t.businessPlaceholder}
+              aria-invalid={status === "invalid_name"}
+              aria-describedby={status === "invalid_name" ? `${id}-err` : undefined}
+              className={field}
+            />
+          </div>
+        )}
+        <div>
+          <label htmlFor={`${id}-email`} className="mb-1 block text-[0.9375rem] font-semibold">{t.email}</label>
+          <input
+            ref={emailRef}
+            id={`${id}-email`}
+            name="email"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder={t.emailPlaceholder}
+            aria-invalid={status === "invalid_email"}
+            aria-describedby={status === "invalid_email" ? `${id}-err` : undefined}
+            className={field}
+          />
+        </div>
+        {/* Trap for bots. Hidden from people and screen readers. */}
+        <div aria-hidden="true" className="absolute -left-[9999px] h-0 overflow-hidden">
+          <input name="website" tabIndex={-1} autoComplete="off" />
+        </div>
+        <button
+          type="submit"
+          disabled={status === "loading"}
+          className="h-13 cursor-pointer rounded-full bg-coral px-7 font-semibold text-ink transition-transform hover:scale-[1.02] active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
+        >
+          {status === "loading" ? t.sending : submitLabel ?? t.submit}
+        </button>
+      </div>
+
+      <p id={`${id}-err`} role="alert" className="mt-3 font-semibold text-[#ffc4b5] empty:hidden">
+        {error}
+        {status === "server" && (
+          <>{" "}<a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</>
+        )}
+      </p>
+      <p className="mt-3 text-[0.875rem] text-sand/80">
+        {t.note}{" "}
+        <a href={href(lang, "/privacy")} className="underline underline-offset-2">{t.privacy}</a>
+      </p>
+    </form>
+  );
+}

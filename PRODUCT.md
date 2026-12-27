@@ -20,7 +20,7 @@ Success = qualified email signups from people who feel the island's pull through
 
 Intimate, intelligent, proud.
 
-The voice of a 17-year-old who grew up in Guaynabo and knows every beach, every hidden spot, and exactly which tourism recommendations are fake. Speaks Spanish and English with equal ease. Not trying to be Apple or Airbnb — has its own thing.
+The voice of a young Puerto Rican founder who knows every beach, every hidden spot, and exactly which tourism recommendations are fake. Speaks Spanish and English with equal ease. Not trying to be Apple or Airbnb — has its own thing.
 
 ## Anti-references
 
