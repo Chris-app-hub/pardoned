@@ -207,7 +207,7 @@
 @keyframes bob { from { transform: translateY(-7px); } to { transform: translateY(9px); } }
 
 @media (prefers-reduced-motion: no-preference) {
-  .open { height: 270svh; }
+  .open { height: 240svh; }
   .stage { position: sticky; top: 0; height: 100svh; min-height: 560px; }
   .open-head { opacity: calc(1 - var(--a) * 1.5); transform: translateY(calc(var(--a) * -26svh)) scale(calc(1 - var(--a) * 0.12)); }
   .open-back { opacity: var(--b); transform: translateY(calc((1 - var(--b)) * 50px)); }
@@ -242,27 +242,40 @@
 @keyframes s5 { 0%, 42% { opacity: 0; transform: translateY(1.6em); } 46%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
 @keyframes s6 { 0%, 47% { opacity: 0; transform: translateY(1.6em); } 51%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
 @keyframes s7 { 0%, 54% { opacity: 0; transform: translateY(1.6em); } 58%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
-@keyframes grow { 0%, 12% { transform: scaleY(0); } 58%, 95% { transform: scaleY(1); } 99%, 100% { transform: scaleY(1); opacity: 0; } }
+@keyframes grow { 0%, 11% { transform: scaleY(0); } 32%, 95% { transform: scaleY(1); } 99%, 100% { transform: scaleY(1); opacity: 0; } }
+/* The guide has no question to wait for, so its steps come sooner */
+@keyframes g4 { 0%, 9% { opacity: 0; transform: translateY(1.6em); } 13%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
+@keyframes g5 { 0%, 15% { opacity: 0; transform: translateY(1.6em); } 19%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
+@keyframes g6 { 0%, 21% { opacity: 0; transform: translateY(1.6em); } 25%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
+@keyframes g7 { 0%, 27% { opacity: 0; transform: translateY(1.6em); } 31%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
+@keyframes g8 { 0%, 35% { opacity: 0; transform: translateY(1.6em); } 39%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
 @keyframes dot { 50% { transform: translateY(-0.3em); } }
 @keyframes feed { 0%, 27% { transform: none; } 33%, 60% { transform: translateY(-100%); } 66%, 93% { transform: translateY(-200%); } 100% { transform: translateY(-300%); } }
 @keyframes zoom { to { transform: scale(1.16); } }
 @keyframes heart { 0%, 12% { transform: scale(1); } 15% { transform: scale(1.5); } 19%, 100% { transform: scale(1); } }
 .s-dots { opacity: 0; }
-[data-scene] .s1 { animation: s1 11s infinite both; }
+[data-scene] .s1 { animation: s1 9s infinite both; }
 [data-scene] .s-dots { animation: s2 11s infinite both; }
 [data-scene] .s-dots i { animation: dot 0.7s infinite; }
 [data-scene] .s-dots i:nth-child(2) { animation-delay: 0.12s; }
 [data-scene] .s-dots i:nth-child(3) { animation-delay: 0.24s; }
-[data-scene] .s3 { animation: s3 11s infinite both; }
-[data-scene] .s4 { animation: s4 11s infinite both; }
-[data-scene] .s5 { animation: s5 11s infinite both; }
-[data-scene] .s6 { animation: s6 11s infinite both; }
-[data-scene] .s7 { animation: s7 11s infinite both; }
-[data-scene] .s-line { transform-origin: top; animation: grow 11s infinite both; }
+[data-scene] .s3 { animation: s3 9s infinite both; }
+[data-scene] .s4 { animation: s4 9s infinite both; }
+[data-scene] .s5 { animation: s5 9s infinite both; }
+[data-scene] .s6 { animation: s6 9s infinite both; }
+[data-scene] .s7 { animation: s7 9s infinite both; }
+[data-scene] .g4 { animation: g4 9s infinite both; }
+[data-scene] .g5 { animation: g5 9s infinite both; }
+[data-scene] .g6 { animation: g6 9s infinite both; }
+[data-scene] .g7 { animation: g7 9s infinite both; }
+[data-scene] .g8 { animation: g8 9s infinite both; }
+[data-scene] .s-line { transform-origin: top; animation: grow 9s infinite both; }
 [data-scene] .s-feed { animation: feed 12s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
 [data-scene] .s-zoom { animation: zoom 6s ease-in-out infinite alternate; }
 [data-scene] .s-heart { animation: heart 4s infinite; }
 [data-scene][data-playing="false"] * { animation-play-state: paused !important; }
+/* Off screen: rewind, so it always starts from the beginning */
+[data-scene][data-playing="off"] * { animation: none !important; }
 
 /* Photo strip. lib/strip.ts moves it. Up and down swipes still scroll the page. */
 .strip-wrap { overflow: clip; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }

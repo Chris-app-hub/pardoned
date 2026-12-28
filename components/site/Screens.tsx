@@ -70,7 +70,7 @@ export function GuideScreen({ lang }: { lang: Lang }) {
           <div className="relative mt-[1.1em] grid gap-[0.7em]">
             <span className="s-line absolute bottom-[2em] left-[1.55em] top-[2em] w-[0.2em] rounded-full bg-[#bfe9d8]" />
             {t.stops.map(([time, name, note], i) => (
-              <div key={time} className={`s${i + 4} relative flex items-center gap-[0.8em]`}>
+              <div key={time} className={`g${i + 4} relative flex items-center gap-[0.8em]`}>
                 <span className="grid size-[3.2em] shrink-0 place-items-center rounded-full bg-mint text-[0.98em] font-semibold text-green-text"><span className="text-[0.85em]">{time}</span></span>
                 <span className="min-w-0 flex-1 rounded-[1.1em] bg-white px-[0.9em] py-[0.7em]">
                   <strong className="block font-semibold leading-tight">{name}</strong>
@@ -79,8 +79,8 @@ export function GuideScreen({ lang }: { lang: Lang }) {
               </div>
             ))}
           </div>
-          <p className="s7 mt-[0.9em] rounded-[1.1em] bg-[#fdf0d3] px-[0.9em] py-[0.7em] text-[0.92em]">{t.tip}</p>
-          <p className="s7 mt-[0.7em] rounded-full bg-ink py-[0.7em] text-center font-semibold text-white">{t.save}</p>
+          <p className="g8 mt-[0.9em] rounded-[1.1em] bg-[#fdf0d3] px-[0.9em] py-[0.7em] text-[0.92em]">{t.tip}</p>
+          <p className="g8 mt-[0.7em] rounded-full bg-ink py-[0.7em] text-center font-semibold text-white">{t.save}</p>
         </div>
       </div>
     </div>

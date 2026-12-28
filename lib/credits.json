@@ -1,17 +1,10 @@
 [
   {
-    "place": "Culebrita Island",
-    "author": "sbeam",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lighthouse_on_Culebrita,_Culebra,_Puerto_Rico.jpg"
-  },
-  {
-    "place": "Balneario de Boquerón",
-    "author": "Ligocsicnarf89",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boquer%C3%B3n_Beach_(2026).jpg"
+    "place": "Barrachina",
+    "author": "User:Mattes",
+    "license": "CC BY 2.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/de/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Puerto_Rico_%E2%80%94_San_Juan_%E2%80%94_Restaurant_Barrachina_(outside).JPG"
   },
   {
     "place": "Bosque Estatal de Toro Negro",
@@ -21,18 +14,18 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salto_Do%C3%B1a_Juana,_Orocovis,_Puerto_Rico.jpg"
   },
   {
+    "place": "Casa Bacardí",
+    "author": "Serge Melki from Indianapolis, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Casa_Bacardi_(349349243).jpg"
+  },
+  {
     "place": "Castillo San Felipe del Morro",
     "author": "Joshua Wood",
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castillo_San_Felipe_del_Morro3.jpg"
-  },
-  {
-    "place": "Crash Boat Beach",
-    "author": "The Eloquent Peasant",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:On_the_pier_at_Crash_Boat_Beach_in_Borinquen,_Aguadilla,_Puerto_Rico.jpg"
   },
   {
     "place": "Cueva del Indio",
@@ -42,32 +35,18 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Entrada_a_Cueva_del_Indio,_Arecibo,_Puerto_Rico.jpg"
   },
   {
-    "place": "Faro de Punta Tuna",
-    "author": "yasmapaz &amp; ace_heart",
-    "license": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Punta_Tuna_Lighthouse,_Maunabo,_Puerto_Rico.jpg"
+    "place": "Hacienda Buena Vista",
+    "author": "Jcastro521",
+    "license": "Public domain",
+    "licenseUrl": "",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hacienda_Buena_Vista.JPG"
   },
   {
-    "place": "Jobos Beach",
-    "author": "gonzvaldo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jobos_Beach_01.jpg"
-  },
-  {
-    "place": "Lago Dos Bocas",
-    "author": "Jbermudez (talk) (Uploads)",
-    "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:LagoDosBocas92007.jpg"
-  },
-  {
-    "place": "Las Salinas de Cabo Rojo",
-    "author": "Jerjes Medina Albino",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Salinas_de_Cabo_Rojo.jpg"
+    "place": "Hacienda Lealtad",
+    "author": "The Eloquent Peasant",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hacienda_Lealtad,_former_coffee_plantation_in_Lares,_Puerto_Rico_06.jpg"
   },
   {
     "place": "Playa Buyé",
@@ -77,17 +56,10 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Playa_Buy%C3%A9,_Cabo_Rojo.jpg"
   },
   {
-    "place": "Playa Puerto Nuevo",
-    "author": "Ricardo Mangual",
-    "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beach_in_Puerto_Nuevo,_Vega_Baja,_Puerto_Rico.jpg"
-  },
-  {
-    "place": "Pozo de Jacinto",
-    "author": "gonzvaldo",
-    "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pozo_de_Jacinto_02.jpg"
+    "place": "Toro Verde Adventure Park",
+    "author": "Ligocsicnarf89",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:5_Toro_Verde_Adventure_Park_from_Gato,_Orocovis.jpg"
   }
 ]

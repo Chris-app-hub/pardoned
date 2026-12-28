@@ -15,6 +15,8 @@ import SplitText from "gsap/SplitText";
  */
 export function startMotion() {
   gsap.registerPlugin(ScrollTrigger, SplitText);
+  // Phones change the screen height when the address bar hides. Don't jump then.
+  ScrollTrigger.config({ ignoreMobileResize: true });
   const all = (q: string) => gsap.utils.toArray<HTMLElement>(q);
   const below = (el: HTMLElement) => el.getBoundingClientRect().top > window.innerHeight;
   const mm = gsap.matchMedia();
@@ -26,7 +28,7 @@ export function startMotion() {
       gsap.fromTo(el, { "--p": 0 }, {
         "--p": 1,
         ease: "none",
-        scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.7 },
+        scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.3 },
       });
     });
 
@@ -45,7 +47,7 @@ export function startMotion() {
       });
     }
 
-    const seen = (el: HTMLElement) => ({ trigger: el, start: "top 88%", once: true });
+    const seen = (el: HTMLElement) => ({ trigger: el, start: "top 85%", once: true });
 
     all("[data-words]").filter(below).forEach((el) => {
       const split = new SplitText(el, { type: "words", mask: "words" });
@@ -61,8 +63,8 @@ export function startMotion() {
       const side = Number(el.dataset.tilt);
       gsap.fromTo(
         el,
-        { rotateY: side * -38, rotateX: 14, rotate: side * 7, y: 90, scale: 0.86, transformPerspective: 1100 },
-        { rotateY: 0, rotateX: 0, rotate: 0, y: 0, scale: 1, ease: "power1.out", scrollTrigger: { trigger: el, start: "top 100%", end: "top 35%", scrub: 0.6 } }
+        { rotateY: side * -26, rotateX: 8, rotate: side * 4, y: 50, scale: 0.92, transformPerspective: 1100 },
+        { rotateY: 0, rotateX: 0, rotate: 0, y: 0, scale: 1, ease: "power1.out", scrollTrigger: { trigger: el, start: "top 100%", end: "top 50%", scrub: 0.25 } }
       );
     });
 
@@ -74,12 +76,20 @@ export function startMotion() {
       gsap.fromTo(el, { "--route": "0%" }, {
         "--route": "100%",
         ease: "none",
-        scrollTrigger: { trigger: el, start: "top 70%", end: "bottom 65%", scrub: 0.6 },
+        scrollTrigger: { trigger: el, start: "top 70%", end: "bottom 65%", scrub: 0.25 },
       });
     });
 
     return () => cleanup.forEach((f) => f());
   });
 
-  return () => mm.revert();
+  // Fonts and photos can move things a little. Measure again once they are in.
+  const measure = () => ScrollTrigger.refresh();
+  document.fonts.ready.then(measure);
+  window.addEventListener("load", measure);
+
+  return () => {
+    window.removeEventListener("load", measure);
+    mm.revert();
+  };
 }

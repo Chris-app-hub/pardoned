@@ -1,17 +1,17 @@
 /**
- * Moves the photo strip. It drifts on its own, speeds up a little while the
- * page scrolls, and people can drag, swipe, use the arrows or the keyboard.
- * After someone moves it, it waits a moment and then drifts again.
+ * Moves the photo strip at one slow, steady speed. Scrolling the page never
+ * changes that speed. People can drag or swipe it; it waits a moment and then
+ * drifts again. With the keyboard: arrows move it, the space bar stops it.
  * The list is printed twice, so it can loop forever in both directions.
  */
-const DRIFT = 45; // pixels per second
+const DRIFT = 26; // pixels per second
 const WAIT = 2500; // milliseconds to rest after someone moves it
 const EASE = 2.4; // how fast it settles back to its own speed
 
 export function startStrip(root: HTMLElement) {
   const track = root.querySelector<HTMLElement>("[data-track]");
   const list = track?.firstElementChild as HTMLElement | null;
-  if (!track || !list) return { nudge: () => {}, stop: () => {} };
+  if (!track || !list) return () => {};
 
   let x = 0;
   let speed = -DRIFT;
@@ -19,7 +19,7 @@ export function startStrip(root: HTMLElement) {
   let drag: { at: number; time: number } | null = null;
   let frame = 0;
   let last = 0;
-  let lastScroll = window.scrollY;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) root.dataset.paused = "true";
   const still = () => root.dataset.paused === "true";
   const rest = () => { restUntil = performance.now() + WAIT; };
 
@@ -73,16 +73,14 @@ export function startStrip(root: HTMLElement) {
     rest();
   };
   const key = (e: KeyboardEvent) => {
+    if (e.key === " ") {
+      e.preventDefault();
+      root.dataset.paused = String(!still());
+    }
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     e.preventDefault();
     nudge(e.key === "ArrowRight" ? 1 : -1);
   };
-  const scroll = () => {
-    const by = Math.abs(window.scrollY - lastScroll);
-    lastScroll = window.scrollY;
-    if (!drag && !still() && performance.now() > restUntil) speed = Math.max(-420, speed - by * 1.1);
-  };
-
   // Photos that are still loading fade in over their blurry copy.
   root.querySelectorAll("img").forEach((img) => {
     if (img.complete) return;
@@ -109,20 +107,15 @@ export function startStrip(root: HTMLElement) {
   root.addEventListener("pointercancel", up);
   root.addEventListener("wheel", wheel, { passive: false });
   root.addEventListener("keydown", key);
-  window.addEventListener("scroll", scroll, { passive: true });
 
-  return {
-    nudge,
-    stop() {
-      cancelAnimationFrame(frame);
-      io.disconnect();
-      root.removeEventListener("pointerdown", down);
-      root.removeEventListener("pointermove", move);
-      root.removeEventListener("pointerup", up);
-      root.removeEventListener("pointercancel", up);
-      root.removeEventListener("wheel", wheel);
-      root.removeEventListener("keydown", key);
-      window.removeEventListener("scroll", scroll);
-    },
+  return () => {
+    cancelAnimationFrame(frame);
+    io.disconnect();
+    root.removeEventListener("pointerdown", down);
+    root.removeEventListener("pointermove", move);
+    root.removeEventListener("pointerup", up);
+    root.removeEventListener("pointercancel", up);
+    root.removeEventListener("wheel", wheel);
+    root.removeEventListener("keydown", key);
   };
 }

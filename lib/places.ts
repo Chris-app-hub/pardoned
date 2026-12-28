@@ -1,13 +1,28 @@
-/** Photos for the moving strip. `blur` is a tiny copy shown while the photo loads. Credits live in credits.json. */
-export const places = [
-  { src: "/photos/castillo-san-felipe-del-morro-2.webp", blur: "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAoAA4BaJZACdACzQRVCQAAA/kZffc0YZl1pERT3BQCGScCOtgIEvjyPGYZvS+YRr+XWRTVVteHPgYvvgAAA", name: "El Morro", town: "San Juan" },
-  { src: "/photos/playa-buye-1.webp", blur: "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAwAA4BaJZgCdAD8uycIJEAA+9IoKRURRb8dPIB0xQ+CkWCPMc/U4ugm8K2nQvTBKQupvkIgrjcKmL8skya8Oz637vq0UcYAAA==", name: "Playa Buyé", town: "Cabo Rojo" },
-  { src: "/photos/bosque-estatal-de-toro-negro-1.webp", blur: "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoMABAAA4BaJYwAAlj9ozWQAP7xan96l9d0upwDp6WoKfWNke2d56T1Y0s7xmFIK6DM3RFmbJiI98rJYAA=", name: "Toro Negro", town: "Cordillera Central" },
-  { src: "/photos/cueva-del-indio-2.webp", blur: "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwAgCdASoQAAwAA4BaJZACdAEP9Y4FuRsdUAD+W9WLx2NWevBlMraZ6wqNmY/JKaeEG+jc31eQWldP6/TuaH2GWZo2+Vcby52wxV1w4/ZJq/uTj9FZeG8JekGAAAAA", name: "Cueva del Indio", town: "Arecibo" },
-  { src: "/photos/las-salinas-de-cabo-rojo-2.webp", blur: "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAwAA4BaJaACdAELTpSYYTkAAMtPaIBJYFIMu3hnzZ7Q9PirGY+Ng2Pj0+cXBDt6w1Ikkuh9q6g+csZdnYLkH5mGmsVr7guNuhwAAAA=", name: "Las Salinas", town: "Cabo Rojo" },
-  { src: "/photos/faro-de-punta-tuna-1.webp", blur: "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAsAA4BaJbACdAEQ7LOu9zvAAPjO0zmxD3NRy8JCCyQihYTKXVVLGRN5Oc1K6/ZnkGJgwiyp/vGK+Jobefsp1WY6MYAA", name: "Punta Tuna", town: "Maunabo" },
-  { src: "/photos/playa-puerto-nuevo-1.webp", blur: "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAwAgCdASoQAAkAA4BaJbACdH8AF/wx1pywAAD+w4VyVMe2zMGgPtJLL7ZHCYcrsa7EFKh6NYu8rVE4s1AAAA==", name: "Puerto Nuevo", town: "Vega Baja" },
-  { src: "/photos/lago-dos-bocas-1.webp", blur: "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAwAA4BaJQBOgB9OVpkg2gAA/urJWAlHbseYoeRg/+ft7roXPn8uX0T4u1jaXJpHYJFdvN27vR9yVJE2kZCEzvzNp+AA", name: "Lago Dos Bocas", town: "Utuado" },
-  { src: "/photos/balneario-de-boqueron-1.webp", blur: "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAQCdASoQAAsAA4BaJbACdAC9idl64TAA/ubyLLHu1uNO7ePf9jmDMHZu/r8wZOcTJ/Huh3OGtyO44Sh2zHRDYotny9Tlw3apdf9sU1EJGdetC3iwU+WTTQkWAAAA", name: "Boquerón", town: "Cabo Rojo" },
-  { src: "/photos/crash-boat-beach-2.webp", blur: "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAwAA4BaJbACdAENNzdrEADxgs0DZgp9YM/+1A7zEe4/i7sRDzMd7lqkyuAA", name: "Crash Boat", town: "Aguadilla" },
+/**
+ * Restaurants and tours for the moving strip. All of them are in the app's
+ * catalogue. Natural places (beaches, rivers) don't go here.
+ *
+ * `photo` must be a real photo of that place, with its credit in credits.json.
+ * No stock photos: a business without its own photo gets a colour card.
+ * `blur` is a tiny copy shown while the photo loads.
+ */
+export interface Place {
+  name: string;
+  kind: { en: string; es: string };
+  town: { en: string; es: string };
+  photo?: string;
+  blur?: string;
+}
+
+export const places: Place[] = [
+  { name: "Barrachina", kind: { en: "Restaurant", es: "Restaurante" }, town: { en: "Old San Juan", es: "Viejo San Juan" }, photo: "/photos/barrachina-1.webp", blur: "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoMABAAA4BaJZACdAD0DgaALjgA/mRrKdRulUFsQIup7Yh7klXI2yKfhbx3YYqUbKtmUQBefdaVkF/aYUkoWT2i1IuZCK4VH6fqgAAA" },
+  { name: "El Jibarito", kind: { en: "Restaurant", es: "Restaurante" }, town: { en: "Old San Juan", es: "Viejo San Juan" } },
+  { name: "Casa Bacardí", kind: { en: "Rum tour", es: "Tour de ron" }, town: { en: "Cataño", es: "Cataño" }, photo: "/photos/casa-bacardi-1.webp", blur: "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAwAA4BaJQBOgCHusS8JAgAA/gV2OktX2xrW6KsBvf9csL4MDR05WPNgfm2I2B8kEjh6KOMy2jd7KNIrWpOwPGqyAAAA" },
+  { name: "José Enrique", kind: { en: "Restaurant", es: "Restaurante" }, town: { en: "Isla Verde", es: "Isla Verde" } },
+  { name: "Toro Verde", kind: { en: "Zip line tour", es: "Tour de zip line" }, town: { en: "Orocovis", es: "Orocovis" }, photo: "/photos/toro-verde-adventure-park-1.webp", blur: "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAsAA4BaJQBYdiKV2EltAAD82XEFWm/D43WmoYm1wbWnnJ7iWZt9LE7WxYgAAAA=" },
+  { name: "Casa Cortés ChocoBar", kind: { en: "Café", es: "Café" }, town: { en: "Old San Juan", es: "Viejo San Juan" } },
+  { name: "Hacienda Buena Vista", kind: { en: "Coffee farm tour", es: "Tour de café" }, town: { en: "Ponce", es: "Ponce" }, photo: "/photos/hacienda-buena-vista-1.webp", blur: "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwAgCdASoQAAwAA4BaJZQCw7Dp5/Kba7vYAAD+6VSyOBdP3ZSqKM8VIGNccWN02HtjJvICTItYUrmmDxxByG+pNYWlcCVNuVfKLY/GshHxDa7As/PaCAAA" },
+  { name: "Café Manolín", kind: { en: "Restaurant", es: "Restaurante" }, town: { en: "Old San Juan", es: "Viejo San Juan" } },
+  { name: "Hacienda Lealtad", kind: { en: "Coffee farm tour", es: "Tour de café" }, town: { en: "Lares", es: "Lares" }, photo: "/photos/hacienda-lealtad-1.webp", blur: "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAAwAA4BaJYwCdADDtSyVXQAA/WqH4xLmGokEta8R0//tFqVuhKNr7aYSuY9piqs1a/sSeevjtdPpnPvvn7BdR3ohfgcp5aJugAAA" },
+  { name: "Kayaking Puerto Rico", kind: { en: "Kayak tour", es: "Tour en kayak" }, town: { en: "Fajardo", es: "Fajardo" } },
 ];
