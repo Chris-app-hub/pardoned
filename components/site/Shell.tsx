@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { copy, href, type Lang } from "@/lib/copy";
+import { OPEN_AT_TOP } from "@/lib/place";
 import Place from "./Place";
 import Visit from "./Visit";
 
@@ -21,6 +22,7 @@ export default function Shell({ lang, children }: { lang: Lang; children: React.
   return (
     <html lang={lang} className={`${bricolage.variable} ${dmSans.variable} antialiased`}>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: OPEN_AT_TOP }} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-button focus:px-5 focus:py-3 focus:text-white"

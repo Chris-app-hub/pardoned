@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { copy, type Lang } from "@/lib/copy";
 import { OFFER, PLAN_IDS, type PlanId } from "@/lib/offer";
 import PlanDemo from "./PlanDemo";
@@ -13,6 +13,11 @@ export default function Plans({ lang }: { lang: Lang }) {
   const demos = copy[lang].demos;
   const [plan, setPlan] = useState<PlanId>("local");
   const [name, setName] = useState("");
+  const preview = useRef<HTMLElement>(null);
+  // On a phone the preview is far below the cards, so bring people to it.
+  const show = () => {
+    if (window.matchMedia("(max-width: 767px)").matches) preview.current?.scrollIntoView();
+  };
   const shown = name.trim() || t.preview.sample;
 
   return (
@@ -33,6 +38,7 @@ export default function Plans({ lang }: { lang: Lang }) {
                   value={id}
                   checked={plan === id}
                   onChange={() => setPlan(id)}
+                  onClick={show}
                   className="absolute inset-0 cursor-pointer opacity-0"
                 />
                 <span className="flex flex-wrap items-center justify-between gap-2">
@@ -75,8 +81,17 @@ export default function Plans({ lang }: { lang: Lang }) {
         </div>
       </fieldset>
 
-      <div className="mt-16 grid items-center gap-12 md:grid-cols-2">
-        <figure className="mx-auto w-[280px] md:w-[300px]">
+      <div className="mt-10 grid gap-x-12 gap-y-8 md:mt-16 md:grid-cols-2 md:grid-rows-[auto_1fr]">
+        <div className="md:col-start-2 md:self-end">
+          <h3 className="text-[1.75rem] md:text-[2.5rem]">{t.preview.title}</h3>
+          {PLAN_IDS.map((id) => (
+            <div key={id} hidden={plan !== id} data-plan={id}>
+              <p className="mt-4 max-w-[46ch] text-[1.125rem] font-semibold">{t.chosen(t.plans[id].name, OFFER.businessPlans[id])}</p>
+              <p className="mt-3 max-w-[46ch] text-[1.125rem] text-soft">{t.plans[id].shows}</p>
+            </div>
+          ))}
+        </div>
+        <figure ref={preview} className="mx-auto w-[min(250px,calc((100svh-116px)/2.17))] md:col-start-1 md:row-span-2 md:row-start-1 md:w-[300px] md:self-center">
           {PLAN_IDS.map((id) => (
             <div key={id} hidden={plan !== id} data-plan={id} className="swap">
               <Scene alt={`${t.preview.title}: ${t.plans[id].name}. ${t.plans[id].shows}`} play={demos.play} pause={demos.pause}>
@@ -86,15 +101,8 @@ export default function Plans({ lang }: { lang: Lang }) {
           ))}
           <figcaption className="mt-4 text-center text-[0.9375rem] text-soft">{t.preview.note}</figcaption>
         </figure>
-        <div>
-          <h3 className="text-[1.75rem] md:text-[2.5rem]">{t.preview.title}</h3>
-          {PLAN_IDS.map((id) => (
-            <div key={id} hidden={plan !== id} data-plan={id}>
-              <p className="mt-4 max-w-[46ch] text-[1.125rem] text-soft">{t.plans[id].shows}</p>
-              <p className="mt-6 max-w-[46ch] text-[1.125rem] font-semibold">{t.chosen(t.plans[id].name, OFFER.businessPlans[id])}</p>
-            </div>
-          ))}
-          <p className="mb-6 mt-2 text-soft">{t.preview.hint}</p>
+        <div className="md:col-start-2">
+          <p className="mb-6 text-soft">{t.preview.hint}</p>
           <WaitlistForm lang={lang} only="business" submitLabel={t.submit} plan={plan} onBusinessName={setName} />
           <p className="mt-3 max-w-md text-[0.875rem] text-soft">{t.switchNote}</p>
         </div>

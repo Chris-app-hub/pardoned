@@ -21,17 +21,30 @@ export default function Phone({ video, alt, play, pause, className = "" }: Props
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
+    // iPhones only start a video by themselves if it is muted from the start.
+    v.muted = true;
+    v.defaultMuted = true;
+    let seen = false;
+    // Low Power Mode blocks videos until the first touch.
+    const retry = () => {
+      if (seen && !stopped.current && v.paused) v.play().catch(() => {});
+    };
+    document.addEventListener("touchend", retry, { passive: true });
     // People who ask for less motion start it themselves.
     stopped.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting && !stopped.current) v.play().catch(() => {});
+        seen = e.isIntersecting;
+        if (seen && !stopped.current) v.play().catch(() => {});
         else v.pause();
       },
       { threshold: 0.35 }
     );
     io.observe(v);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      document.removeEventListener("touchend", retry);
+    };
   }, []);
 
   const toggle = () => {

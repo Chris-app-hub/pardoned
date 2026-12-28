@@ -226,6 +226,23 @@
   }
 }
 
+/* On a phone the three devices must fit side by side and clear the title.
+   The middle one starts big and gets smaller as the others come out. */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .open { height: 260lvh; }
+  .stage { --w: min(46vw, 29svh); height: 100lvh; min-height: 0; }
+  .open-head { z-index: 5; }
+  .open-phone { top: calc(72px + 5.5svh + 2rem + 1.5rem + var(--w) * 1.08); }
+  .open-phone.mid {
+    transform: translate(-50%, -50%) translateY(calc((1 - var(--a)) * 42svh)) perspective(1100px)
+      rotateX(calc((1 - var(--a)) * 30deg)) scale(calc(1.36 - var(--b) * 0.36));
+  }
+  .open-phone.side {
+    transform: translate(-50%, -50%) translateX(calc(var(--s) * var(--b) * 31vw)) translateY(calc(var(--b) * 14px)) perspective(900px)
+      rotateY(calc(var(--s) * var(--b) * -14deg)) rotate(calc(var(--s) * var(--b) * 4deg)) scale(0.8);
+  }
+}
+
 /* ---------- The phone (Device.tsx) ----------
    Every size follows the phone's width, so it looks the same big or small. */
 .device { position: relative; container-type: inline-size; }
@@ -270,7 +287,7 @@
 @keyframes heart { 0%, 12% { transform: scale(1); } 15% { transform: scale(1.5); } 19%, 100% { transform: scale(1); } }
 .s-dots { opacity: 0; }
 [data-scene] .s1 { animation: s1 9s infinite both; }
-[data-scene] .s-dots { animation: s2 11s infinite both; }
+[data-scene] .s-dots { animation: s2 9s infinite both; }
 [data-scene] .s-dots i { animation: dot 0.7s infinite; }
 [data-scene] .s-dots i:nth-child(2) { animation-delay: 0.12s; }
 [data-scene] .s-dots i:nth-child(3) { animation-delay: 0.24s; }
@@ -288,6 +305,8 @@
 [data-scene] .s-feed { animation: feed 12s cubic-bezier(0.7, 0, 0.2, 1) infinite; }
 [data-scene] .s-zoom { animation: zoom 6s ease-in-out infinite alternate; }
 [data-scene] .s-heart { animation: heart 4s infinite; }
+/* Skip the empty first moment, so a phone that is waiting never looks blank */
+[data-scene] :is(.s1, .s-dots, .s3, .s4, .s5, .s6, .s7, .g4, .g5, .g6, .g7, .g8, .s-line) { animation-delay: -0.7s; }
 [data-scene][data-playing="false"] * { animation-play-state: paused !important; }
 /* Off screen: rewind, so it always starts from the beginning */
 [data-scene][data-playing="off"] * { animation: none !important; }
@@ -305,6 +324,7 @@
 [data-scene] .plan-find { animation: plan-find 11s infinite both; }
 [data-scene] .plan-page { animation: plan-page 11s cubic-bezier(0.3, 0.8, 0.3, 1) infinite both; }
 [data-scene] .plan-scroll { animation: plan-scroll 11s ease-in-out infinite both; }
+[data-scene] :is(.plan-tap, .plan-find, .plan-page, .plan-scroll) { animation-delay: -0.4s; }
 
 /* Photo strip. lib/strip.ts moves it. Up and down swipes still scroll the page. */
 .strip-wrap { overflow: clip; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }

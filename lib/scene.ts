@@ -1,6 +1,6 @@
 /**
  * Runs one animated phone preview. It starts from the beginning each time it
- * comes into view, stops when it leaves, and a tap on the phone stops or
+ * is in view, stops when it leaves, and a tap on the phone stops or
  * starts it. People who ask for less motion start it themselves.
  *
  * data-playing: "true" moving, "false" stopped where it is, "off" finished screen.
@@ -14,6 +14,9 @@ export function startScene(el: HTMLElement, onChange: (moving: boolean) => void)
     onChange(moving);
   };
 
+  // On a phone wait until almost the whole device shows below the top bar.
+  // A screen too short for it (sideways) counts when the device fills most of it.
+  const need = window.matchMedia("(max-width: 767px)").matches ? 0.85 : 0.45;
   const io = new IntersectionObserver(
     ([e]) => {
       if (stopped) return;
@@ -22,9 +25,9 @@ export function startScene(el: HTMLElement, onChange: (moving: boolean) => void)
         set("off");
         void el.offsetWidth;
         el.dataset.playing = "false";
-      } else if (e.intersectionRatio >= 0.45 && !moving) set("true");
+      } else if (!moving && (e.intersectionRatio >= need || e.intersectionRect.height >= (e.rootBounds?.height ?? Infinity) * 0.85)) set("true");
     },
-    { threshold: [0, 0.45] }
+    { rootMargin: "-72px 0px 0px", threshold: [0, 0.3, 0.45, 0.6, 0.75, 0.85, 1] }
   );
   io.observe(el);
 

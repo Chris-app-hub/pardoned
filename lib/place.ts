@@ -3,6 +3,8 @@
  *   data-back  goes back to the page before, at the same spot. If there is
  *              none (they opened the page from Google), it opens the home page.
  *   data-keep  language switch: opens the other language at the same spot.
+ * Every other visit opens at the top, also when the browser reopens an old tab
+ * or Google links to a sentence in the middle (see OPEN_AT_TOP).
  * The spot is saved as "this block, this far into it", because the same block
  * has another height in the other language.
  */
@@ -11,6 +13,12 @@ const RETURN = "pd-return";
 
 /** "/es/terms" and "/terms" are the same page. */
 const pageName = (path: string) => path.replace(/^\/es(?=\/|$)/, "").replace(/^\/|\/$/g, "") || "home";
+
+/**
+ * Runs before anything is drawn (Shell.tsx). Browsers scroll a reopened or
+ * reloaded page to its old spot. This stops that, except for the back arrow.
+ */
+export const OPEN_AT_TOP = `(function(){var n=performance.getEntriesByType("navigation")[0];if(n&&n.type==="back_forward")return;window.__pdFresh=1;history.scrollRestoration="manual";["touchstart","wheel","keydown","mousedown"].forEach(function(e){addEventListener(e,function(){window.__pdFresh=0},{once:true,passive:true})})})()`;
 
 const read = (key: string) => {
   try {
@@ -52,7 +60,31 @@ export function startPlace(nameOf = pageName) {
   const { signal } = off;
 
   const place = read(PLACE + page);
-  if (read(RETURN) === page && place) {
+  const returning = read(RETURN) === page && place;
+  const fresh = () => (window as { __pdFresh?: number }).__pdFresh === 1 && !signal.aborted;
+  const reloaded = (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type === "reload";
+  // The "#join" in an address would bring them back to the middle next time.
+  const clean = () => {
+    if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+  };
+  // A link to a section ("/#business") opens there. Everything else opens at the top.
+  const start = () => {
+    if (!fresh() || returning) return;
+    const section = !reloaded && location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    if (section) section.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
+  };
+  const settle = () => {
+    start();
+    clean();
+    // Back to normal, so the back arrow can return to this spot later.
+    history.scrollRestoration = "auto";
+  };
+  start();
+  if (document.readyState === "complete") setTimeout(settle, 60);
+  else window.addEventListener("load", () => setTimeout(settle, 60), { signal });
+
+  if (returning) {
     goTo(place);
     // Fonts can change the heights a little. Adjust, unless they already scrolled.
     const y = window.scrollY;
@@ -64,8 +96,15 @@ export function startPlace(nameOf = pageName) {
 
   // Moving inside this page adds steps, so "one step back" would stay here.
   let moved = false;
-  window.addEventListener("hashchange", () => (moved = true), { signal });
-  window.addEventListener("pagehide", () => save(page), { signal });
+  window.addEventListener("hashchange", () => {
+    moved = true;
+    // Wait for the smooth scroll to end.
+    setTimeout(clean, 1500);
+  }, { signal });
+  window.addEventListener("pagehide", () => {
+    clean();
+    save(page);
+  }, { signal });
 
   document.addEventListener("click", (e) => {
     const link = (e.target as Element).closest?.<HTMLAnchorElement>("a[data-back], a[data-keep]");

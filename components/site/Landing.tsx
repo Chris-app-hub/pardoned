@@ -79,17 +79,17 @@ export default function Landing({ lang }: { lang: Lang }) {
               </svg>
               <div className="relative grid gap-20 md:gap-16">
                 {d.items.map((item, i) => (
-                  <div key={item.id} className={`grid items-center gap-8 md:grid-cols-2 md:gap-16 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
-                    <div data-tilt={i % 2 ? "1" : "-1"} className="mx-auto w-[270px] md:w-[300px]">
-                      <Scene alt={item.alt} play={d.play} pause={d.pause} over={item.id === "reels"}>
-                        {item.id === "ask" ? <AskScreen lang={lang} /> : item.id === "guide" ? <GuideScreen lang={lang} /> : <ReelsScreen lang={lang} />}
-                      </Scene>
-                    </div>
+                  <div key={item.id} className={`grid items-center gap-8 md:grid-cols-2 md:gap-16 ${i % 2 ? "" : "md:[&>*:first-child]:order-2"}`}>
                     <div className="relative mx-auto max-w-md bg-sand md:p-6" data-reveal>
                       <h3 className="text-[1.75rem] leading-[1.08] md:text-[2.5rem]">{lang === "en" ? `“${item.quote}”` : `«${item.quote}»`}</h3>
                       <p className="mt-5 text-[1.25rem] font-semibold text-green-text">{item.name}</p>
                       <p className="mt-2 text-[1.125rem] text-soft">{item.body}</p>
                       <p className="mt-4 inline-block rounded-full bg-mint px-3.5 py-1.5 text-[0.9375rem] font-semibold text-green-text">{d.tag}</p>
+                    </div>
+                    <div data-tilt={i % 2 ? "1" : "-1"} className="mx-auto w-[min(250px,calc((100svh-116px)/2.17))] md:w-[300px]">
+                      <Scene alt={item.alt} play={d.play} pause={d.pause} over={item.id === "reels"}>
+                        {item.id === "ask" ? <AskScreen lang={lang} /> : item.id === "guide" ? <GuideScreen lang={lang} /> : <ReelsScreen lang={lang} />}
+                      </Scene>
                     </div>
                   </div>
                 ))}
