@@ -32,7 +32,7 @@ export default function Landing({ lang }: { lang: Lang }) {
   return (
     <>
       <Nav lang={lang} />
-      <main id="main" className="overflow-x-clip">
+      <main id="main">
         <Opening lang={lang} />
 
         {/* Join */}

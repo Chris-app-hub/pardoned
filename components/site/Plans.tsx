@@ -91,7 +91,7 @@ export default function Plans({ lang }: { lang: Lang }) {
             </div>
           ))}
         </div>
-        <figure ref={preview} className="mx-auto w-[min(250px,calc((100svh-116px)/2.17))] md:col-start-1 md:row-span-2 md:row-start-1 md:w-[300px] md:self-center">
+        <figure ref={preview} className="mx-auto scroll-mt-4 w-[min(250px,calc((100svh-116px)/2.17))] md:col-start-1 md:row-span-2 md:row-start-1 md:w-[300px] md:self-center">
           {PLAN_IDS.map((id) => (
             <div key={id} hidden={plan !== id} data-plan={id} className="swap">
               <Scene alt={`${t.preview.title}: ${t.plans[id].name}. ${t.plans[id].shows}`} play={demos.play} pause={demos.pause}>
