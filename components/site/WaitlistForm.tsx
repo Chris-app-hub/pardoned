@@ -4,6 +4,7 @@ import { useId, useRef, useState } from "react";
 import { copy, href, type Lang } from "@/lib/copy";
 import { PIN } from "./Logo";
 import { CONTACT_EMAIL, type PlanId } from "@/lib/offer";
+import { visitSource } from "@/lib/source";
 
 type Who = "traveler" | "business";
 type Status = "idle" | "loading" | "done" | "confirm" | "invalid_email" | "invalid_name" | "server";
@@ -77,7 +78,7 @@ export default function WaitlistForm({ lang, only, submitLabel, plan, onBusiness
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, type: who, businessName, plan, lang, website: data.get("website") }),
+        body: JSON.stringify({ email, type: who, businessName, plan, lang, source: visitSource(), website: data.get("website") }),
       });
       const out = await res.json().catch(() => ({}));
       if (res.ok) setStatus(out.confirm ? "confirm" : "done");
@@ -88,7 +89,7 @@ export default function WaitlistForm({ lang, only, submitLabel, plan, onBusiness
   }
 
   async function share() {
-    const url = `https://padonde.co${lang === "es" ? "/es" : ""}`;
+    const url = `https://padonde.co${lang === "es" ? "/es" : ""}?utm_source=friend`;
     try {
       if (navigator.share) await navigator.share({ title: "PaDonde", text: t.shareText, url });
       else {

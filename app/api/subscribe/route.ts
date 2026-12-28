@@ -1,11 +1,13 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { PLAN_IDS } from "@/lib/offer";
+import { isSource } from "@/lib/source";
 
 /**
  * Waitlist signup. Saves the person in Mailchimp with tags, so the launch
  * offer can be matched to them later:
  *   waitlist + traveler | business + lang-en | lang-es
+ *   + from-instagram | from-tiktok | ... (see lib/source.ts)
  *   + plan-semilla | plan-local | plan-vecino when a business picked one
  *
  * Errors go back as a short code. Mailchimp's own message is only logged,
@@ -35,6 +37,7 @@ export async function POST(req: Request) {
   const type = body.type === "business" ? "business" : "traveler";
   const lang = body.lang === "es" ? "es" : "en";
   const plan = type === "business" ? PLAN_IDS.find((p) => p === body.plan) : undefined;
+  const source = isSource(body.source) ? body.source : undefined;
   const businessName =
     typeof body.businessName === "string" ? body.businessName.trim().slice(0, 120) : "";
   if (type === "business" && !businessName) return fail("invalid_name", 400);
@@ -85,6 +88,7 @@ export async function POST(req: Request) {
 
     // Only the newest plan stays active if they sign up again with another one.
     const tags = ["waitlist", type, `lang-${lang}`].map((name) => ({ name, status: "active" }));
+    if (source) tags.push({ name: `from-${source}`, status: "active" });
     if (plan) PLAN_IDS.forEach((p) => tags.push({ name: `plan-${p}`, status: p === plan ? "active" : "inactive" }));
     const extras = [call(`${member}/tags`, "POST", { tags })];
     if (businessName && type === "business") {

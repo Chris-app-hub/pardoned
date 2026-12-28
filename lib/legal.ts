@@ -30,16 +30,16 @@ const privacyEn: LegalDoc = {
       `Write to us about your information at ${CONTACT_EMAIL}.`,
     ] },
     { heading: "What we collect", body: [
-      "From the waitlist form: your email, whether you join as a traveler or a business, your language, the date you joined and, if you join as a business, the business name and the plan that interests you.",
+      "From the waitlist form: your email, whether you join as a traveler or a business, your language, the date you joined, the kind of place that sent you here (for example, Instagram or a friend's link) and, if you join as a business, the business name and the plan that interests you.",
       "From our emails: our email provider tells us if an email was delivered, opened or clicked, and records the unsubscribe requests.",
       "From your visit: our hosting provider receives your IP address and basic browser information, as any website does, to show you the page and keep it safe.",
-      "We do not use analytics, advertising trackers or tracking cookies on this website. We do not ask for your location or your card.",
+      "We count visits with Vercel Web Analytics: pages seen, country, type of device and the site that sent you. It does not use cookies and it does not tell us who you are. We do not use advertising trackers or tracking cookies on this website. We do not ask for your location or your card.",
     ] },
     { heading: "What we use it for", body: [
       "To tell you when PaDonde launches, send you news about it, give you your free months and, if you have a business, talk to you about your listing.",
     ] },
     { heading: "Who we share it with", body: [
-      "Mailchimp (Intuit) keeps the waitlist and sends our emails. Vercel hosts this website. Zoho handles the emails you write to us. They handle this information to give us their service, and they may store it in the United States or other countries.",
+      "Mailchimp (Intuit) keeps the waitlist and sends our emails. Vercel hosts this website and counts its visits. Zoho handles the emails you write to us. They handle this information to give us their service, and they may store it in the United States or other countries.",
       "We do not sell or rent your information. We would share it with authorities only when the law requires it.",
     ] },
     { heading: "See, correct or delete your information", body: [
@@ -68,16 +68,16 @@ const privacyEs: LegalDoc = {
       `Para cualquier asunto sobre tu información, escribe a ${CONTACT_EMAIL}.`,
     ] },
     { heading: "Qué recogemos", body: [
-      "Del formulario: tu email, si te unes como viajero o negocio, tu idioma, la fecha en que te uniste y, si eres un negocio, el nombre del negocio y el plan que te interesa.",
+      "Del formulario: tu email, si te unes como viajero o negocio, tu idioma, la fecha en que te uniste, el tipo de sitio que te trajo aquí (por ejemplo, Instagram o el enlace de un pana) y, si eres un negocio, el nombre del negocio y el plan que te interesa.",
       "De nuestros emails: el proveedor nos dice si un email llegó, si se abrió o si le dieron clic, y guarda las solicitudes de baja.",
       "De tu visita: el proveedor que aloja la página recibe tu dirección IP e información básica del navegador, como en cualquier página web, para mostrarla y mantenerla segura.",
-      "No usamos analítica, rastreadores de anuncios ni cookies de rastreo en esta página. No te pedimos tu ubicación ni tu tarjeta.",
+      "Contamos las visitas con Vercel Web Analytics: páginas vistas, país, tipo de equipo y el sitio que te trajo. No usa cookies y no nos dice quién eres. No usamos rastreadores de anuncios ni cookies de rastreo en esta página. No te pedimos tu ubicación ni tu tarjeta.",
     ] },
     { heading: "Para qué la usamos", body: [
       "Para avisarte cuando lance PaDonde, enviarte noticias sobre PaDonde, darte tus meses gratis y, si tienes un negocio, hablar contigo sobre tu página.",
     ] },
     { heading: "Con quién la compartimos", body: [
-      "Mailchimp (Intuit) guarda la lista y envía nuestros emails. Vercel aloja esta página. Zoho maneja los emails que nos escribes. Manejan esta información para darnos su servicio y pueden guardarla en Estados Unidos u otros países.",
+      "Mailchimp (Intuit) guarda la lista y envía nuestros emails. Vercel aloja esta página y cuenta sus visitas. Zoho maneja los emails que nos escribes. Manejan esta información para darnos su servicio y pueden guardarla en Estados Unidos u otros países.",
       "No vendemos ni alquilamos tu información. Solo la compartiríamos con las autoridades cuando la ley lo exija.",
     ] },
     { heading: "Ver, corregir o borrar tu información", body: [

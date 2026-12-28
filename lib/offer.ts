@@ -18,4 +18,4 @@ export const OFFER: {
 
 export const CONTACT_EMAIL = "christian@padonde.co";
 /** Shown on the privacy and terms pages. Update when their text changes. */
-export const LEGAL_UPDATED = { en: "December 27, 2026", es: "27 de diciembre de 2026" } as const;
+export const LEGAL_UPDATED = { en: "December 28, 2026", es: "28 de diciembre de 2026" } as const;
