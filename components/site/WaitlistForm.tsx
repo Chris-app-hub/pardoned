@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { copy, href, type Lang } from "@/lib/copy";
-import { CONTACT_EMAIL } from "@/lib/offer";
+import { CONTACT_EMAIL, type PlanId } from "@/lib/offer";
 
 type Who = "traveler" | "business";
 type Status = "idle" | "loading" | "done" | "confirm" | "invalid_email" | "invalid_name" | "server";
@@ -12,13 +12,16 @@ interface Props {
   /** Set it to lock the form to one kind of person and hide the switch. */
   only?: Who;
   submitLabel?: string;
+  /** Business plan picked on the page. */
+  plan?: PlanId;
+  onBusinessName?: (name: string) => void;
 }
 
 const field =
   "h-13 w-full rounded-[14px] border-2 border-transparent bg-white px-4 text-ink placeholder:text-[#74746c] focus:border-coral focus:outline-none aria-invalid:border-coral";
 
 /** Always sits on a dark green section. */
-export default function WaitlistForm({ lang, only, submitLabel }: Props) {
+export default function WaitlistForm({ lang, only, submitLabel, plan, onBusinessName }: Props) {
   const t = copy[lang].form;
   const id = useId();
   const [who, setWho] = useState<Who>(only ?? "traveler");
@@ -50,7 +53,7 @@ export default function WaitlistForm({ lang, only, submitLabel }: Props) {
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, type: who, businessName, lang, website: data.get("website") }),
+        body: JSON.stringify({ email, type: who, businessName, plan, lang, website: data.get("website") }),
       });
       const out = await res.json().catch(() => ({}));
       if (res.ok) setStatus(out.confirm ? "confirm" : "done");
@@ -130,6 +133,7 @@ export default function WaitlistForm({ lang, only, submitLabel }: Props) {
               name="businessName"
               autoComplete="organization"
               maxLength={120}
+              onChange={(e) => onBusinessName?.(e.target.value)}
               placeholder={t.businessPlaceholder}
               aria-invalid={status === "invalid_name"}
               aria-describedby={status === "invalid_name" ? `${id}-err` : undefined}
@@ -152,6 +156,11 @@ export default function WaitlistForm({ lang, only, submitLabel }: Props) {
             className={field}
           />
         </div>
+        {who === "business" && !only && (
+          <a href="#business" className="inline-flex min-h-11 items-center self-start font-semibold underline underline-offset-4">
+            {copy[lang].offer.seePlans}
+          </a>
+        )}
         {/* Trap for bots. Hidden from people and screen readers. */}
         <div aria-hidden="true" className="absolute -left-[9999px] h-0 overflow-hidden">
           <input name="website" tabIndex={-1} autoComplete="off" />

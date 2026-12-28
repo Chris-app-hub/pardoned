@@ -12,6 +12,12 @@ export function Nav({ lang, path = "" }: { lang: Lang; path?: string }) {
         <a href={href(lang)} aria-label={t.home} className="rounded-lg py-2"><Logo inverted /></a>
         <div className="flex items-center gap-1 sm:gap-3">
           <a
+            href={`${href(lang)}#business`}
+            className="hidden min-h-11 items-center rounded-full px-3 text-[0.9375rem] font-semibold underline-offset-4 hover:underline md:flex"
+          >
+            {t.business}
+          </a>
+          <a
             href={href(other, path)}
             hrefLang={other}
             lang={other}

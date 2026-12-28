@@ -1,14 +1,18 @@
+/** Business plans, cheapest first. Same names as the app. */
+export const PLAN_IDS = ["semilla", "local", "vecino"] as const;
+export type PlanId = (typeof PLAN_IDS)[number];
+
 /** The launch offer. Change the numbers here and the whole site follows. */
 export const OFFER: {
   travelerFreeMonths: number;
   travelerPricePerMonth: string;
   businessFreeMonths: number;
-  businessPriceFrom: string;
+  businessPlans: Record<PlanId, string>;
 } = {
   travelerFreeMonths: 3,
   travelerPricePerMonth: "$5",
   businessFreeMonths: 1,
-  businessPriceFrom: "$49",
+  businessPlans: { semilla: "$49", local: "$99", vecino: "$149" },
 };
 
 export const CONTACT_EMAIL = "christian@padonde.co";

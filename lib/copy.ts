@@ -1,9 +1,10 @@
-import { OFFER } from "./offer";
+import { OFFER, type PlanId } from "./offer";
 
 export type Lang = "en" | "es";
 
 const T = OFFER.travelerFreeMonths;
 const B = OFFER.businessFreeMonths;
+const P = OFFER.businessPlans;
 const months = (n: number, lang: Lang) =>
   lang === "en" ? `${n} month${n === 1 ? "" : "s"}` : `${n} ${n === 1 ? "mes" : "meses"}`;
 
@@ -12,7 +13,7 @@ const en = {
     title: "PaDonde: the Puerto Rico guide made in Puerto Rico",
     description: `Real places, road trips and beaches, picked by people who live here. Join the waitlist and get ${months(T, "en")} free at launch.`,
   },
-  nav: { join: "Join the waitlist", joinShort: "Join", other: "Español", otherLabel: "Ver en español", home: "PaDonde home", skip: "Skip to content" },
+  nav: { business: "For businesses", join: "Join the waitlist", joinShort: "Join", other: "Español", otherLabel: "Ver en español", home: "PaDonde home", skip: "Skip to content" },
   hero: {
     title: "¿Pa' dónde vamos?",
     tagline: "Let the island answer.",
@@ -57,20 +58,59 @@ const en = {
   offer: {
     title: "Early people get the good deal.",
     traveler: { who: "Travelers", big: String(T), unit: T === 1 ? "month free" : "months free", body: `On the paid plan, planned at about ${OFFER.travelerPricePerMonth} a month. The basic guide stays free.` },
-    business: { who: "Local businesses", big: String(B), unit: B === 1 ? "month free" : "months free", body: `On any business plan. Plans are planned to start at ${OFFER.businessPriceFrom} a month.` },
+    business: { who: "Local businesses", big: String(B), unit: B === 1 ? "month free" : "months free", body: `On the plan you choose: ${P.semilla}, ${P.local} or ${P.vecino} a month.` },
     fine: "Join before launch day. We never charge you unless you choose a plan first.",
     terms: "Offer terms",
+    seePlans: "Compare business plans",
   },
   business: {
     title: "Fill your slow Tuesday.",
-    body: "Travelers come to PaDonde to decide where to go next. Be one of the places they find.",
-    points: [
-      "Your photos, hours and story on your own page",
-      "Buttons to call you, visit your website and get directions",
-      "We set it up with you, in person, in Spanish or English",
-    ],
-    alt: "The PaDonde page of a restaurant in Old San Juan, with photos, price and details.",
-    caption: "Example: a place page in the app",
+    body: `Travelers open PaDonde to decide where to go next. Pick the plan that fits your spot. Your first ${B === 1 ? "month is" : `${B} months are`} free.`,
+    legend: "Choose a business plan",
+    perMonth: "a month",
+    pick: "Best for most spots",
+    selected: "Selected",
+    choose: "Choose",
+    plans: {
+      semilla: {
+        name: "Semilla",
+        line: "Get on the map",
+        features: ["Your spot in the app's lists and search", "Found by town and category", "1 photo"],
+        shows: "Travelers see you in the list, with your photo, your category and your town.",
+      },
+      local: {
+        name: "Local",
+        line: "Your own full page",
+        features: ["Everything in Semilla", "Full page with photo gallery, story and hours", "Buttons to call, visit your website and get directions", "Can be chosen for Island picks", "Weekly results email (coming after launch)"],
+        shows: "Travelers open your page, see your photos and hours, and call you or get directions in one tap.",
+      },
+      vecino: {
+        name: "Vecino",
+        line: "Be seen first",
+        features: ["Everything in Local", "Featured spot, marked as sponsored", "Priority in Island picks, marked as sponsored", "One-on-one setup session with the founder"],
+        shows: "You show up at the top of the home screen, before travelers start searching.",
+      },
+    } satisfies Record<PlanId, unknown>,
+    preview: {
+      title: "How it could look",
+      hint: "Type your business name in the form and watch it change.",
+      sample: "Your business",
+      note: "Example with sample photos. The final design can change.",
+      category: "Restaurant",
+      town: "San Juan",
+      list: "Restaurants",
+      tagline: "Your story in one line.",
+      call: "Call",
+      web: "Website",
+      go: "Directions",
+      hours: "Hours",
+      days: ["Mon to Thu", "Fri to Sun"],
+      home: "What's the island feeling today?",
+      sponsored: "Sponsored",
+      picks: "Island picks",
+    },
+    chosen: (name: string, price: string) => `You picked ${name}. ${months(B, "en")} free, then ${price} a month if you keep it.`,
+    switchNote: "You can change your plan before you pay. These are our planned prices and may change before launch.",
     submit: "Save my free month",
   },
   founder: {
@@ -87,6 +127,7 @@ const en = {
       { q: "Is it only for tourists?", a: "No. It's for locals too: weekend plans, staycations and towns you haven't explored yet." },
       { q: "Does it work in Spanish?", a: "Yes. The whole app is in English and Spanish, and you can switch anytime." },
       { q: "Can my business be listed?", a: `Yes. Join as a business and we'll write to you. You also get ${months(B, "en")} free at launch.` },
+      { q: "How do the business plans work?", a: `There are three: Semilla at ${P.semilla}, Local at ${P.local} and Vecino at ${P.vecino} a month. At launch you confirm your plan and get ${months(B, "en")} free. Before you agree, you see the date of the first charge and how to cancel. Cancel before that date and you pay nothing.` },
     ],
   },
   final: { title: "Be there on day one.", body: `Join the waitlist and keep your ${months(T, "en")} free.` },
@@ -102,7 +143,7 @@ const es: Copy = {
     title: "PaDonde: la guía de Puerto Rico hecha en Puerto Rico",
     description: `Sitios reales, road trips y playas, escogidos por gente de aquí. Únete a la lista y recibe ${months(T, "es")} gratis cuando lancemos.`,
   },
-  nav: { join: "Únete a la lista", joinShort: "Únete", other: "English", otherLabel: "View in English", home: "Inicio de PaDonde", skip: "Ir al contenido" },
+  nav: { business: "Para negocios", join: "Únete a la lista", joinShort: "Únete", other: "English", otherLabel: "View in English", home: "Inicio de PaDonde", skip: "Ir al contenido" },
   hero: {
     title: "¿Pa' dónde vamos?",
     tagline: "Que la isla responda.",
@@ -147,20 +188,59 @@ const es: Copy = {
   offer: {
     title: "El que llega temprano sale mejor.",
     traveler: { who: "Viajeros", big: String(T), unit: T === 1 ? "mes gratis" : "meses gratis", body: `Del plan pago, que pensamos poner a unos ${OFFER.travelerPricePerMonth} al mes. La guía básica sigue gratis.` },
-    business: { who: "Negocios locales", big: String(B), unit: B === 1 ? "mes gratis" : "meses gratis", body: `De cualquier plan de negocio. Pensamos empezar en ${OFFER.businessPriceFrom} al mes.` },
+    business: { who: "Negocios locales", big: String(B), unit: B === 1 ? "mes gratis" : "meses gratis", body: `Del plan que escojas: ${P.semilla}, ${P.local} o ${P.vecino} al mes.` },
     fine: "Únete antes del día de lanzamiento. Nunca te cobramos si no escoges un plan primero.",
     terms: "Términos de la oferta",
+    seePlans: "Compara los planes de negocio",
   },
   business: {
     title: "Llena ese martes flojo.",
-    body: "La gente abre PaDonde para decidir a dónde ir. Que tu negocio sea uno de los que encuentran.",
-    points: [
-      "Tus fotos, tu horario y tu historia en tu propia página",
-      "Botones para llamarte, ver tu página web y llegar",
-      "Lo montamos contigo, en persona, en español o inglés",
-    ],
-    alt: "La página en PaDonde de un restaurante del Viejo San Juan, con fotos, precio y detalles.",
-    caption: "Ejemplo: la página de un sitio en la app",
+    body: `La gente abre PaDonde para decidir a dónde ir. Escoge el plan que le va a tu negocio. ${B === 1 ? "Tu primer mes es" : `Tus primeros ${B} meses son`} gratis.`,
+    legend: "Escoge un plan de negocio",
+    perMonth: "al mes",
+    pick: "El mejor para la mayoría",
+    selected: "Escogido",
+    choose: "Escoger",
+    plans: {
+      semilla: {
+        name: "Semilla",
+        line: "Ponte en el mapa",
+        features: ["Tu negocio en las listas y la búsqueda de la app", "Te encuentran por pueblo y categoría", "1 foto"],
+        shows: "La gente te ve en la lista, con tu foto, tu categoría y tu pueblo.",
+      },
+      local: {
+        name: "Local",
+        line: "Tu propia página completa",
+        features: ["Todo lo de Semilla", "Página completa con fotos, historia y horario", "Botones para llamar, ver tu página web y llegar", "Puedes salir en las Recomendaciones de la isla", "Email semanal de resultados (después del lanzamiento)"],
+        shows: "La gente abre tu página, ve tus fotos y tu horario, y te llama o pide direcciones con un toque.",
+      },
+      vecino: {
+        name: "Vecino",
+        line: "Que te vean primero",
+        features: ["Todo lo de Local", "Puesto destacado, marcado como patrocinado", "Prioridad en las Recomendaciones de la isla, marcado como patrocinado", "Sesión para montarlo todo con el fundador"],
+        shows: "Sales arriba en la pantalla de inicio, antes de que la gente empiece a buscar.",
+      },
+    },
+    preview: {
+      title: "Cómo se podría ver",
+      hint: "Escribe el nombre de tu negocio en el formulario y míralo cambiar.",
+      sample: "Tu negocio",
+      note: "Ejemplo con fotos de muestra. El diseño final puede cambiar.",
+      category: "Restaurante",
+      town: "San Juan",
+      list: "Restaurantes",
+      tagline: "Tu historia en una línea.",
+      call: "Llamar",
+      web: "Página web",
+      go: "Cómo llegar",
+      hours: "Horario",
+      days: ["Lun a jue", "Vie a dom"],
+      home: "¿Qué te pide la isla hoy?",
+      sponsored: "Patrocinado",
+      picks: "Recomendaciones de la isla",
+    },
+    chosen: (name: string, price: string) => `Escogiste ${name}. ${months(B, "es")} gratis y después ${price} al mes si te quedas.`,
+    switchNote: "Puedes cambiar de plan antes de pagar. Estos son los precios que tenemos pensados y pueden cambiar antes del lanzamiento.",
     submit: "Guarda mi mes gratis",
   },
   founder: {
@@ -177,6 +257,7 @@ const es: Copy = {
       { q: "¿Es solo para turistas?", a: "No. También es para los de aquí: planes de fin de semana, staycations y pueblos que no has explorado." },
       { q: "¿Funciona en español?", a: "Sí. Toda la app está en español e inglés, y cambias cuando quieras." },
       { q: "¿Puedo poner mi negocio?", a: `Sí. Únete como negocio y te escribimos. También recibes ${months(B, "es")} gratis cuando lancemos.` },
+      { q: "¿Cómo funcionan los planes de negocio?", a: `Hay tres: Semilla a ${P.semilla}, Local a ${P.local} y Vecino a ${P.vecino} al mes. Cuando lancemos, confirmas tu plan y recibes ${months(B, "es")} gratis. Antes de aceptar, ves la fecha del primer cobro y cómo cancelar. Si cancelas antes de esa fecha, no pagas nada.` },
     ],
   },
   final: { title: "Llega desde el primer día.", body: `Únete a la lista y guarda tus ${months(T, "es")} gratis.` },

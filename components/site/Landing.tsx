@@ -4,6 +4,7 @@ import { places } from "@/lib/places";
 import { Footer, Nav } from "./Chrome";
 import Motion from "./Motion";
 import Phone from "./Phone";
+import Plans from "./Plans";
 import WaitlistForm from "./WaitlistForm";
 
 const wrap = "mx-auto max-w-6xl px-5 md:px-8";
@@ -142,36 +143,18 @@ export default function Landing({ lang }: { lang: Lang }) {
             <p className="mt-6 text-[1.0625rem]">
               {t.offer.fine}{" "}
               <a href={href(lang, "/terms#offer")} className="font-semibold text-green-text underline underline-offset-4">{t.offer.terms}</a>
+              {" · "}
+              <a href="#business" className="font-semibold text-green-text underline underline-offset-4">{t.offer.seePlans}</a>
             </p>
           </div>
         </section>
 
         {/* Businesses */}
         <section id="business" className="overflow-hidden bg-deep py-20 text-sand md:py-28">
-          <div className={`${wrap} grid items-center gap-14 md:grid-cols-2`}>
-            <div>
-              <h2 className={h2} data-reveal>{t.business.title}</h2>
-              <p className="mt-5 max-w-[46ch] text-[1.125rem] text-sand/90" data-reveal>{t.business.body}</p>
-              <ul className="mt-6 grid gap-3" data-reveal>
-                {t.business.points.map((p) => (
-                  <li key={p} className="flex gap-3">
-                    <svg width="22" height="22" viewBox="0 0 22 22" className="mt-1 shrink-0" aria-hidden="true">
-                      <path d="M4 11.5l4.5 4.5L18 6.5" fill="none" stroke="var(--pd-coral)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    {p}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-8" data-reveal>
-                <WaitlistForm lang={lang} only="business" submitLabel={t.business.submit} />
-              </div>
-            </div>
-            <figure className="mx-auto w-[270px] md:w-[300px]" data-reveal>
-              <div className="rounded-[44px] bg-ink p-2.5">
-                <Image src={`/app/place-${lang}.webp`} alt={t.business.alt} width={540} height={1168} sizes="300px" className="w-full rounded-[34px]" />
-              </div>
-              <figcaption className="mt-4 text-center text-[0.9375rem] text-sand/80">{t.business.caption}</figcaption>
-            </figure>
+          <div className={wrap}>
+            <h2 className={h2} data-reveal>{t.business.title}</h2>
+            <p className="mt-5 max-w-[52ch] text-[1.125rem] text-sand/90" data-reveal>{t.business.body}</p>
+            <Plans lang={lang} />
           </div>
         </section>
 

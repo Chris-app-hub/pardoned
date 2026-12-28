@@ -17,6 +17,7 @@ export interface LegalDoc { title: string; intro: string; sections: LegalSection
 
 const T = OFFER.travelerFreeMonths;
 const B = OFFER.businessFreeMonths;
+const P = OFFER.businessPlans;
 const enM = (n: number) => `${n} month${n === 1 ? "" : "s"}`;
 const esM = (n: number) => `${n} ${n === 1 ? "mes" : "meses"}`;
 
@@ -29,7 +30,7 @@ const privacyEn: LegalDoc = {
       `Write to us about your information at ${CONTACT_EMAIL}.`,
     ] },
     { heading: "What we collect", body: [
-      "From the waitlist form: your email, whether you join as a traveler or a business, your language, the date you joined and, if you join as a business, the business name.",
+      "From the waitlist form: your email, whether you join as a traveler or a business, your language, the date you joined and, if you join as a business, the business name and the plan that interests you.",
       "From our emails: our email provider tells us if an email was delivered, opened or clicked, and records the unsubscribe requests.",
       "From your visit: our hosting provider receives your IP address and basic browser information, as any website does, to show you the page and keep it safe.",
       "We do not use analytics, advertising trackers or tracking cookies on this website. We do not ask for your location or your card.",
@@ -67,7 +68,7 @@ const privacyEs: LegalDoc = {
       `Para cualquier asunto sobre tu información, escribe a ${CONTACT_EMAIL}.`,
     ] },
     { heading: "Qué recogemos", body: [
-      "Del formulario: tu email, si te unes como viajero o negocio, tu idioma, la fecha en que te uniste y, si eres un negocio, el nombre del negocio.",
+      "Del formulario: tu email, si te unes como viajero o negocio, tu idioma, la fecha en que te uniste y, si eres un negocio, el nombre del negocio y el plan que te interesa.",
       "De nuestros emails: el proveedor nos dice si un email llegó, si se abrió o si le dieron clic, y guarda las solicitudes de baja.",
       "De tu visita: el proveedor que aloja la página recibe tu dirección IP e información básica del navegador, como en cualquier página web, para mostrarla y mantenerla segura.",
       "No usamos analítica, rastreadores de anuncios ni cookies de rastreo en esta página. No te pedimos tu ubicación ni tu tarjeta.",
@@ -106,7 +107,8 @@ const termsEn: LegalDoc = {
     ] },
     { id: "offer", heading: "The launch offer", body: [
       `Travelers who join before launch day get ${enM(T)} free of the paid traveler plan. We plan to charge about ${OFFER.travelerPricePerMonth} a month for it.`,
-      `Local businesses that join before launch day get ${enM(B)} free of a business plan. We plan to start those plans at ${OFFER.businessPriceFrom} a month.`,
+      `Local businesses that join before launch day get ${enM(B)} free of the business plan they choose. The plans we have in mind are Semilla at ${P.semilla}, Local at ${P.local} and Vecino at ${P.vecino} a month. The plan you pick on the waitlist only tells us your interest. You confirm or change it at launch.`,
+      "What each plan includes is shown on this website as it is planned today. We will show the final list before you agree to pay. Paid placement in the app will be marked as sponsored.",
       "To use it, create your account with the same email you used here. It is one offer per person or business. It has no cash value and cannot be sold or passed to someone else.",
       "You do not need a card to join the waitlist. We will never charge you unless you choose a plan and agree to its price first. We will show you the price, the date of the first charge and how to cancel before you agree.",
       "Prices are plans, not promises, and may change before launch. The free months on the list will not.",
@@ -141,7 +143,8 @@ const termsEs: LegalDoc = {
     ] },
     { id: "offer", heading: "La oferta de lanzamiento", body: [
       `Los viajeros que se unan antes del día de lanzamiento reciben ${esM(T)} gratis del plan pago de viajero. Pensamos cobrarlo a unos ${OFFER.travelerPricePerMonth} al mes.`,
-      `Los negocios locales que se unan antes del día de lanzamiento reciben ${esM(B)} gratis de un plan de negocio. Pensamos que esos planes empiecen en ${OFFER.businessPriceFrom} al mes.`,
+      `Los negocios locales que se unan antes del día de lanzamiento reciben ${esM(B)} gratis del plan de negocio que escojan. Los planes que tenemos pensados son Semilla a ${P.semilla}, Local a ${P.local} y Vecino a ${P.vecino} al mes. El plan que escoges en la lista solo nos dice tu interés. Lo confirmas o lo cambias cuando lancemos.`,
+      "Lo que incluye cada plan aparece en esta página como está pensado hoy. Te enseñaremos la lista final antes de que aceptes pagar. Los puestos pagos en la app se marcarán como patrocinados.",
       "Para usarla, crea tu cuenta con el mismo email que usaste aquí. Es una oferta por persona o negocio. No tiene valor en efectivo y no se puede vender ni pasar a otra persona.",
       "No necesitas tarjeta para unirte a la lista. Nunca te cobraremos si no escoges un plan y aceptas su precio primero. Antes de que aceptes, te mostraremos el precio, la fecha del primer cobro y cómo cancelar.",
       "Los precios son planes, no promesas, y pueden cambiar antes del lanzamiento. Los meses gratis de la lista no cambian.",
