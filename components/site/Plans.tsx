@@ -46,6 +46,15 @@ export default function Plans({ lang }: { lang: Lang }) {
                   <span className="font-display text-[3rem] font-extrabold leading-none tracking-tight">{OFFER.businessPlans[id] ?? t.free}</span>
                   {OFFER.businessPlans[id] && <span className="opacity-85">{t.perMonth}</span>}
                 </span>
+                {OFFER.businessPlans[id] && (
+                  <span className="mt-4 flex items-start gap-2.5 rounded-2xl bg-mint px-3.5 py-2.5 text-[0.9375rem] font-semibold leading-snug text-green-text">
+                    <svg width="16" height="16" viewBox="0 0 16 16" className="mt-0.5 shrink-0" aria-hidden="true">
+                      <rect x="2.5" y="7" width="11" height="7.5" rx="2" fill="currentColor" />
+                      <path d="M5 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+                    </svg>
+                    {t.lock}
+                  </span>
+                )}
                 <span className="mt-5 grid gap-2 text-[1rem] leading-snug">
                   {p.features.map((f) => (
                     <span key={f} className="flex gap-2.5">

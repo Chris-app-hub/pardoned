@@ -170,9 +170,10 @@ const en = {
       picks: "Island picks",
     },
     chosen: (name: string, price: string | null) =>
-      price ? `You picked ${name}. ${months(B, "en")} free, then ${price} a month if you keep it.` : `You picked ${name}. It's free.`,
-    switchNote: "Join before launch and keep this price for your first year. You can change your plan before you pay.",
+      price ? `You picked ${name}. ${months(B, "en")} free, then ${price} a month if you keep it. That price won't go up during your first year.` : `You picked ${name}. It's free.`,
+    switchNote: "The first-year price is for businesses that join before launch. You can change your plan before you pay.",
     free: "Free",
+    lock: "Join before launch: same price your whole first year",
     submit: "Save my spot",
   },
   founder: {
@@ -363,9 +364,10 @@ const es: Copy = {
       picks: "Recomendaciones de la isla",
     },
     chosen: (name: string, price: string | null) =>
-      price ? `Escogiste ${name}. ${months(B, "es")} gratis y después ${price} al mes si te quedas.` : `Escogiste ${name}. Es gratis.`,
-    switchNote: "Únete antes del lanzamiento y mantén este precio tu primer año. Puedes cambiar de plan antes de pagar.",
+      price ? `Escogiste ${name}. ${months(B, "es")} gratis y después ${price} al mes si te quedas. Ese precio no sube durante tu primer año.` : `Escogiste ${name}. Es gratis.`,
+    switchNote: "El precio del primer año es para negocios que se unan antes del lanzamiento. Puedes cambiar de plan antes de pagar.",
     free: "Gratis",
+    lock: "Únete antes del lanzamiento: mismo precio todo tu primer año",
     submit: "Guarda mi puesto",
   },
   founder: {
