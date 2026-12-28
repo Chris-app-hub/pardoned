@@ -230,9 +230,10 @@
    The middle one starts big and gets smaller as the others come out. */
 @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
   .open { height: 260lvh; }
-  .stage { --w: min(46vw, 29svh); height: 100lvh; min-height: 0; }
+  .stage { --w: min(47vw, 30svh); height: 100lvh; min-height: 0; }
   .open-head { z-index: 5; }
-  .open-phone { top: calc(72px + 5.5svh + 2rem + 1.5rem + var(--w) * 1.08); }
+  .open-back { opacity: calc(var(--b) * 2 - 1); }
+  .open-phone { top: max(72px + 5.5svh + 3.5rem + var(--w) * 1.08, 50% + 36px); }
   .open-phone.mid {
     transform: translate(-50%, -50%) translateY(calc((1 - var(--a)) * 42svh)) perspective(1100px)
       rotateX(calc((1 - var(--a)) * 30deg)) scale(calc(1.36 - var(--b) * 0.36));
