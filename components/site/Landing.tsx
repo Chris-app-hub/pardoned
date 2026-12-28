@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { copy, href, type Lang } from "@/lib/copy";
+import { CONTACT_EMAIL } from "@/lib/offer";
 import { Footer, Nav } from "./Chrome";
 import Motion from "./Motion";
 import Opening from "./Opening";
@@ -152,6 +153,40 @@ export default function Landing({ lang }: { lang: Lang }) {
                   <p className="max-w-[60ch] pb-6 text-soft">{f.a}</p>
                 </details>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section id="contact" className="bg-white py-20 md:py-28">
+          <div className={`${wrap} grid gap-10 md:grid-cols-[1fr_2fr]`}>
+            <div>
+              <h2 className={h2} data-words>{t.contact.title}</h2>
+              <p className="mt-5 max-w-[34ch] text-[1.125rem] text-soft">{t.contact.body}</p>
+            </div>
+            <div>
+              <ul className="grid gap-3">
+                {t.contact.items.map((c) => (
+                  <li key={c.subject}>
+                    <a
+                      href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(c.subject)}`}
+                      className="group flex min-h-20 items-center justify-between gap-4 rounded-3xl bg-sand px-6 py-5 transition-colors hover:bg-mint"
+                    >
+                      <span>
+                        <span className="block text-[1.25rem] font-semibold leading-tight">{c.title}</span>
+                        <span className="mt-1 block text-soft">{c.body}</span>
+                      </span>
+                      <svg width="22" height="22" viewBox="0 0 22 22" className="shrink-0 text-green-text transition-transform group-hover:translate-x-1" aria-hidden="true">
+                        <path d="M4 11h14M12 5l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 px-6 text-soft">
+                {t.contact.direct}{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="select-all font-semibold text-green-text underline underline-offset-4">{CONTACT_EMAIL}</a>
+              </p>
             </div>
           </div>
         </section>

@@ -1,6 +1,5 @@
 import Logo from "./Logo";
 import { copy, href, type Lang } from "@/lib/copy";
-import { CONTACT_EMAIL } from "@/lib/offer";
 
 /** Top bar. `path` is the current page, so the language switch stays on it. */
 export function Nav({ lang, path = "" }: { lang: Lang; path?: string }) {
@@ -53,7 +52,7 @@ export function Footer({ lang }: { lang: Lang }) {
         <ul className="flex flex-wrap gap-x-6 text-[0.9375rem]">
           <li><a className={link} href="https://instagram.com/padonde.pr">Instagram</a></li>
           <li><a className={link} href="https://tiktok.com/@PaDondePR">TikTok</a></li>
-          <li><a className={link} href={`mailto:${CONTACT_EMAIL}`}>{t.contact}</a></li>
+          <li><a className={link} href={`${href(lang)}#contact`}>{t.contact}</a></li>
           <li><a className={link} href={href(lang, "/privacy")}>{t.privacy}</a></li>
           <li><a className={link} href={href(lang, "/terms")}>{t.terms}</a></li>
           <li><a className={link} href={href(lang, "/credits")}>{t.credits}</a></li>

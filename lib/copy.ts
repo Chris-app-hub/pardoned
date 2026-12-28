@@ -194,6 +194,16 @@ const en = {
       { q: "How do the business plans work?", a: `Semilla is free. Local is ${P.local} a month and Vecino is ${P.vecino} a month, and both start with ${months(B, "en")} free. Before you agree to pay, you see the date of the first charge and how to cancel. Cancel before that date and you pay nothing. Join before launch and you keep this price for your first year.` },
     ],
   },
+  contact: {
+    title: "Talk to us.",
+    body: "Pick one and it opens an email. It goes straight to Christian, the founder.",
+    items: [
+      { title: "I have a question", body: "About the app, the waitlist or your free months.", subject: "Question about PaDonde" },
+      { title: "I have a business", body: "Get listed, or ask about the plans.", subject: "My business on PaDonde" },
+      { title: "I want to work together", body: "Partnerships, creators, press or events.", subject: "Working together with PaDonde" },
+    ],
+    direct: "Or write to",
+  },
   final: { title: "Be there on day one.", body: `Join the waitlist and keep your ${months(T, "en")} free.` },
   footer: { made: "Made in Puerto Rico", privacy: "Privacy", terms: "Terms", credits: "Photo credits", contact: "Contact" },
   creditsPage: { title: "Photo credits", intro: "Thank you to the photographers. Photos are cropped to fit. Photos inside the app recordings that are not listed here come from Unsplash.", by: "Photo by" },
@@ -387,6 +397,16 @@ const es: Copy = {
       { q: "Hago videos. ¿Puedo subirlos a PaDonde?", a: "Pronto. Estamos creando cuentas verificadas para creadores de aquí. Escríbenos con un enlace a tus videos." },
       { q: "¿Cómo funcionan los planes de negocio?", a: `Semilla es gratis. Local cuesta ${P.local} al mes y Vecino ${P.vecino} al mes, y los dos empiezan con ${months(B, "es")} gratis. Antes de aceptar pagar, ves la fecha del primer cobro y cómo cancelar. Si cancelas antes de esa fecha, no pagas nada. Si te unes antes del lanzamiento, mantienes este precio tu primer año.` },
     ],
+  },
+  contact: {
+    title: "Háblanos.",
+    body: "Escoge una y se abre un email. Le llega directo a Christian, el fundador.",
+    items: [
+      { title: "Tengo una pregunta", body: "Sobre la app, la lista o tus meses gratis.", subject: "Pregunta sobre PaDonde" },
+      { title: "Tengo un negocio", body: "Aparece en PaDonde o pregunta por los planes.", subject: "Mi negocio en PaDonde" },
+      { title: "Quiero colaborar", body: "Alianzas, creadores, prensa o eventos.", subject: "Colaborar con PaDonde" },
+    ],
+    direct: "O escribe a",
   },
   final: { title: "Llega desde el primer día.", body: `Únete a la lista y guarda tus ${months(T, "es")} gratis.` },
   footer: { made: "Hecho en Puerto Rico", privacy: "Privacidad", terms: "Términos", credits: "Créditos de fotos", contact: "Contacto" },
