@@ -207,7 +207,8 @@ const en = {
   final: { title: "Be there on day one.", body: `Join the waitlist and keep your ${months(T, "en")} free.` },
   footer: { made: "Made in Puerto Rico", privacy: "Privacy", terms: "Terms", credits: "Photo credits", contact: "Contact" },
   creditsPage: { title: "Photo credits", intro: "Thank you to the photographers. Photos are cropped to fit. Photos inside the app recordings that are not listed here come from Unsplash.", by: "Photo by" },
-  legal: { updated: "Last updated", back: "Back to PaDonde" },
+  legal: { updated: "Last updated", back: "Back" },
+  missing: { title: "This page isn't here.", body: "The link may be old or have a typo.", home: "Go to the start" },
 };
 
 export type Copy = typeof en;
@@ -411,7 +412,8 @@ const es: Copy = {
   final: { title: "Llega desde el primer día.", body: `Únete a la lista y guarda tus ${months(T, "es")} gratis.` },
   footer: { made: "Hecho en Puerto Rico", privacy: "Privacidad", terms: "Términos", credits: "Créditos de fotos", contact: "Contacto" },
   creditsPage: { title: "Créditos de fotos", intro: "Gracias a los fotógrafos. Las fotos están recortadas. Las fotos dentro de las grabaciones de la app que no aparecen aquí son de Unsplash.", by: "Foto de" },
-  legal: { updated: "Última actualización", back: "Volver a PaDonde" },
+  legal: { updated: "Última actualización", back: "Volver" },
+  missing: { title: "Esta página no está aquí.", body: "Puede que el enlace sea viejo o tenga un error.", home: "Ir al inicio" },
 };
 
 export const copy: Record<Lang, Copy> = { en, es };

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { copy, href, type Lang } from "@/lib/copy";
+import Place from "./Place";
 import Visit from "./Visit";
 
 // Font files live in the repo, so the build and the visitors never call Google.
@@ -27,6 +28,7 @@ export default function Shell({ lang, children }: { lang: Lang; children: React.
           {copy[lang].nav.skip}
         </a>
         {children}
+        <Place />
         <Visit />
       </body>
     </html>
