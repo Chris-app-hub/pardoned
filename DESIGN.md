@@ -33,7 +33,7 @@ No orange. No dark green sections. Light design only.
 The opening scene. The headline sits over a phone lying back. As you scroll, the phone stands up, the photos fly out and two more phones fan out: Ask, Plan, Discover. Then the signup form. One number (`--p`) drives all of it.
 
 ## Message
-Three moments: a canceled reservation (text box), a town you don't know (guide), and finding a new spot (creator videos). Each starts with what the person would say.
+Three moments: a full restaurant (text box), a town you don't know (guide), and finding a new spot (creator videos). Each starts with what the person would say.
 
 ## Motion
 - All scroll effects live in `lib/motion.ts`. Loops inside phones live in `globals.css`.

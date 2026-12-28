@@ -62,10 +62,10 @@ const en = {
       {
         id: "ask",
         label: "Ask",
-        quote: "They just canceled my reservation. Now what?",
+        quote: "We got there and it was full. Now what?",
         name: "The quick text box",
         body: "Write it like a text to a friend. Say where you are and what happened, and get places to go right now.",
-        alt: "Preview: a traveler in Old San Juan writes that a reservation was canceled and gets three nearby places.",
+        alt: "Preview: a traveler in Old San Juan writes that the restaurant is full and gets three nearby places.",
       },
       {
         id: "guide",
@@ -85,7 +85,7 @@ const en = {
       },
     ],
     ask: {
-      me: "They just canceled my reservation. I'm in Old San Juan and I don't know where to go.",
+      me: "We got to the restaurant and there are no tables. We're in Old San Juan and we're hungry.",
       reply: "Breathe. These are close to you. Call before you walk over.",
       places: [["El Jibarito", "Criollo kitchen"], ["Barrachina", "Courtyard dining"], ["Casa Cortés ChocoBar", "Chocolate menu"]],
       input: "What's going on?",
@@ -256,10 +256,10 @@ const es: Copy = {
       {
         id: "ask",
         label: "Pregunta",
-        quote: "Me acaban de cancelar la reservación. ¿Y ahora?",
+        quote: "Llegamos y no había mesa. ¿Y ahora?",
         name: "El cuadro de texto rápido",
         body: "Escríbelo como un mensaje a un pana. Di dónde estás y qué pasó, y te salen sitios a donde ir ahora mismo.",
-        alt: "Vista previa: una persona en el Viejo San Juan escribe que le cancelaron la reservación y recibe tres sitios cercanos.",
+        alt: "Vista previa: una persona en el Viejo San Juan escribe que el restaurante está lleno y recibe tres sitios cercanos.",
       },
       {
         id: "guide",
@@ -279,7 +279,7 @@ const es: Copy = {
       },
     ],
     ask: {
-      me: "Me acaban de cancelar la reservación. Estoy en el Viejo San Juan y no sé pa' dónde coger.",
+      me: "Llegamos al restaurante y no hay mesa. Estamos en el Viejo San Juan y tenemos hambre.",
       reply: "Respira. Estos te quedan cerca. Llama antes de caminar hasta allá.",
       places: [["El Jibarito", "Cocina criolla"], ["Barrachina", "Comida en el patio"], ["Casa Cortés ChocoBar", "Menú con chocolate"]],
       input: "¿Qué pasó?",
