@@ -1,20 +1,23 @@
 # PaDonde website design
 
-Direction: a road trip across the island. Real app screens and real places do the selling. Same green, sand and pin as the app, so the site and the app feel like one product.
+Direction: the site looks like the app. Light sand background, white cards, the app's green for actions, black for whatever is selected. Real app screens and real places do the selling.
 
 ## Color
 | Token | Value | Role |
 |---|---|---|
-| `--pd-deep` | #0B3D2E | Hero, business and closing sections; headings; main button on light sections |
-| `--pd-green` | #1D9E75 | Brand green. Shapes, icons, large text only (too light for small text) |
-| `--pd-green-text` | #137052 | Green links and small text on light backgrounds |
-| `--pd-coral` | #FF6B4A | Main button on dark sections, the route line, map pins. Always with dark text |
-| `--pd-sand` | #FAF6EC | Page background, text on dark sections |
-| `--pd-sand-2` | #EFE7D3 | Quiet panels and borders |
-| `--pd-ink` | #1A1A18 | Body text |
-| `--pd-muted` | #5C5C55 | Secondary text on light backgrounds |
+| `--pd-sand` | #F7F4EF | Page background, same as the app |
+| `--pd-sand-2` | #EFEAE1 | Quiet panels |
+| `--pd-line` | #E5DFD3 | Thin borders |
+| `--pd-ink` | #1A1A18 | Text, selected plan or option, phone frames |
+| `--pd-muted` | #5C5C57 | Secondary text |
+| `--pd-green` | #1D9E75 | Brand green: logo, icons, route line, focus ring |
+| `--pd-button` | #15805D | Buttons and green panels. A bit darker than the brand green so white text is easy to read |
+| `--pd-green-text` | #0F6B4D | Green text on light backgrounds |
+| `--pd-mint` | #E1F5EE | Tags, soft highlights |
+| `--pd-sun` | #F2B544 | Stars and small sparks only |
+| `--pd-error` | #B3302F | Form errors |
 
-Light design only. No dark mode on the marketing site.
+No orange. No dark green sections. Light design only.
 
 ## Type
 - Display: Bricolage Grotesque, 700 to 800, tight tracking. Headlines only.
@@ -27,11 +30,15 @@ Light design only. No dark mode on the marketing site.
 - One shadow, used only under phones and photo cards.
 
 ## Signature
-A dashed coral route that draws itself as you scroll and links the app demos. It is the only big scroll effect. Keep everything else calm.
+The opening scene. The headline sits over a phone lying back. As you scroll, the phone stands up, the photos fly out and two more phones fan out: Ask, Plan, Discover. Then the signup form. One number (`--p`) drives all of it.
+
+## Message
+Three moments: a canceled reservation (text box), a town you don't know (guide), and finding a new spot (creator videos). Each starts with what the person would say.
 
 ## Motion
-- Hero comes in once on load. Photos drift slowly. Demo videos play only while visible and have a pause button.
-- `prefers-reduced-motion`: nothing moves, videos wait for a tap.
+- All scroll effects live in `lib/motion.ts`. Loops inside phones live in `globals.css`.
+- Anything that loops has a pause button and stops off screen.
+- `prefers-reduced-motion`: no pinned scene, nothing moves until they tap play.
 
 ## Images
 - Only real Puerto Rico places and real app screens. No stock tourists, no AI images.
@@ -40,4 +47,5 @@ A dashed coral route that draws itself as you scroll and links the app demos. It
 ## Honesty rules
 - Beach numbers are "typical conditions", never "live", until a live feed exists.
 - Don't say the AI answers live until it does.
+- Screens for features that don't exist yet carry a preview tag. Sample creators and ratings never name a real person or business.
 - Offer numbers live only in `lib/offer.ts`.

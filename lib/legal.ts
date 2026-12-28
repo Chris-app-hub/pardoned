@@ -117,7 +117,7 @@ const termsEn: LegalDoc = {
       "We are working to launch PaDonde, but we do not promise a date or a specific feature. If we never launch a paid plan, there is nothing to redeem and you owe nothing.",
     ] },
     { heading: "What you see here", body: [
-      "The videos show the app as it was when we recorded them. Places, hours and prices change. Beach numbers are typical conditions, not a live report, and are not a safety service. Check the flags, the signs and the National Weather Service before you get in the water.",
+      "Recordings show the app as it was when we made them. Screens marked as a preview show features we are still building, with sample content, and they may change. Places, hours and prices change. Beach numbers are typical conditions, not a live report, and are not a safety service. Check the flags, the signs and the National Weather Service before you get in the water.",
       "Showing a place does not mean it is our partner or that it endorses PaDonde.",
     ] },
     { heading: "Our content", body: [
@@ -153,7 +153,7 @@ const termsEs: LegalDoc = {
       "Estamos trabajando para lanzar PaDonde, pero no prometemos una fecha ni una función específica. Si nunca lanzamos un plan pago, no hay nada que redimir y no debes nada.",
     ] },
     { heading: "Lo que ves aquí", body: [
-      "Los videos muestran la app como estaba cuando la grabamos. Los sitios, horarios y precios cambian. Los números de las playas son condiciones típicas, no un reporte en vivo, y no son un servicio de seguridad. Fíjate en las banderas, los rótulos y el Servicio Nacional de Meteorología antes de meterte al agua.",
+      "Las grabaciones muestran la app como estaba cuando las hicimos. Las pantallas marcadas como vista previa enseñan funciones que todavía estamos construyendo, con contenido de muestra, y pueden cambiar. Los sitios, horarios y precios cambian. Los números de las playas son condiciones típicas, no un reporte en vivo, y no son un servicio de seguridad. Fíjate en las banderas, los rótulos y el Servicio Nacional de Meteorología antes de meterte al agua.",
       "Que un sitio aparezca no significa que sea nuestro socio ni que respalde a PaDonde.",
     ] },
     { heading: "Nuestro contenido", body: [

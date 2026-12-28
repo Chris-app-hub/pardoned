@@ -3,27 +3,14 @@ import { copy, href, type Lang } from "@/lib/copy";
 import { places } from "@/lib/places";
 import { Footer, Nav } from "./Chrome";
 import Motion from "./Motion";
-import Phone from "./Phone";
+import Opening from "./Opening";
 import Plans from "./Plans";
+import Scene from "./Scene";
+import { AskScreen, GuideScreen, ReelsScreen } from "./Screens";
 import WaitlistForm from "./WaitlistForm";
 
 const wrap = "mx-auto max-w-6xl px-5 md:px-8";
 const h2 = "text-[2.5rem] md:text-[3.5rem]";
-
-function Postcard({ src, name, town, className, tilt }: { src: string; name: string; town: string; className: string; tilt: string }) {
-  return (
-    <figure
-      className={`drift absolute w-28 rounded-2xl md:w-44 bg-sand p-2 pb-3 text-ink shadow-[0_20px_40px_-16px_rgba(0,0,0,0.6)] ${className}`}
-      style={{ "--r": tilt } as React.CSSProperties}
-    >
-      <Image src={src} alt="" width={352} height={264} sizes="176px" className="aspect-[4/3] w-full rounded-xl object-cover" />
-      <figcaption className="mt-2 px-1 text-[0.875rem] leading-tight">
-        <strong className="font-semibold">{name}</strong>
-        <span className="block text-soft">{town}</span>
-      </figcaption>
-    </figure>
-  );
-}
 
 function PhotoStrip({ hidden = false }: { hidden?: boolean }) {
   return (
@@ -42,7 +29,7 @@ function PhotoStrip({ hidden = false }: { hidden?: boolean }) {
 
 function Ticket({ who, big, unit, body, tone }: { who: string; big: string; unit: string; body: string; tone: string }) {
   return (
-    <div className={`ticket flex flex-col rounded-3xl p-7 md:p-9 [--cut:calc(100%-10.25rem)] md:[--cut:calc(100%-10.75rem)] ${tone}`} data-reveal>
+    <div className={`ticket flex flex-col rounded-3xl p-7 md:p-9 [--cut:calc(100%-10.25rem)] md:[--cut:calc(100%-10.75rem)] ${tone}`} data-ticket>
       <p className="font-semibold">{who}</p>
       <p className="mt-4 flex items-end gap-4 pb-8 font-display font-extrabold tracking-tight">
         <span className="text-[7rem] leading-[0.75] md:text-[9rem]">{big}</span>
@@ -59,25 +46,19 @@ export default function Landing({ lang }: { lang: Lang }) {
   return (
     <>
       <Nav lang={lang} />
-      <main id="main">
-        {/* Hero */}
-        <section id="join" className="overflow-hidden bg-deep text-sand">
-          <div className={`${wrap} grid items-center gap-14 pb-20 pt-10 md:grid-cols-[1.15fr_1fr] md:pb-28 md:pt-14`}>
+      <main id="main" className="overflow-x-clip">
+        <Opening lang={lang} />
+
+        {/* Join */}
+        <section id="join" className="bg-white py-20 md:py-28">
+          <div className={`${wrap} grid items-center gap-10 md:grid-cols-2 md:gap-16`}>
             <div>
-              <h1 lang="es" className="rise text-[clamp(3.25rem,8.2vw,5.5rem)] font-extrabold leading-[0.92]">{t.hero.title}</h1>
-              <p className="rise mt-4 font-display text-[1.75rem] font-medium leading-tight tracking-tight text-[#8fd7bc] md:text-[2.25rem]" style={{ "--d": "0.12s" } as React.CSSProperties}>
-                {t.hero.tagline}
-              </p>
-              <p className="rise mt-5 max-w-[46ch] text-[1.125rem] text-sand/90" style={{ "--d": "0.22s" } as React.CSSProperties}>{t.hero.body}</p>
-              <div className="rise mt-8" style={{ "--d": "0.32s" } as React.CSSProperties}>
-                <p className="mb-4 text-[1.125rem] font-semibold">{t.hero.offer}</p>
-                <WaitlistForm lang={lang} />
-              </div>
+              <h2 className={h2} data-words>{t.hero.joinTitle}</h2>
+              <p className="mt-5 max-w-[42ch] text-[1.125rem] text-soft" data-reveal>{t.hero.body}</p>
+              <p className="mt-5 inline-block rounded-2xl bg-mint px-4 py-2 font-semibold text-green-text" data-reveal>{t.hero.offer}</p>
             </div>
-            <div className="rise relative mx-auto w-full max-w-[420px]" style={{ "--d": "0.25s" } as React.CSSProperties}>
-              <Postcard {...places[0]} className="-left-1 top-[46%] z-10 md:-left-20 md:top-16" tilt="-7deg" />
-              <Postcard {...places[1]} className="-right-1 bottom-8 z-10 md:-right-14 md:bottom-20" tilt="6deg" />
-              <Phone video={`trip-${lang}`} alt={d.items[0].alt} play={d.play} pause={d.pause} className="mx-auto w-[270px] md:w-[290px]" />
+            <div className="rounded-3xl bg-sand p-6 md:p-9" data-reveal>
+              <WaitlistForm lang={lang} />
             </div>
           </div>
         </section>
@@ -86,7 +67,7 @@ export default function Landing({ lang }: { lang: Lang }) {
         <section className="py-12 md:py-16">
           <p className={`${wrap} mb-6 font-semibold text-green-text`}>{t.places.label}</p>
           {/* Focusable, so keyboard users can pause it and scroll it */}
-          <div className="strip-wrap overflow-hidden" tabIndex={0} role="group" aria-label={t.places.label}>
+          <div data-strip className="strip-wrap overflow-hidden" tabIndex={0} role="group" aria-label={t.places.label}>
             <div className="strip flex w-max">
               <PhotoStrip />
               <PhotoStrip hidden />
@@ -95,10 +76,10 @@ export default function Landing({ lang }: { lang: Lang }) {
         </section>
 
         {/* The app, working */}
-        <section className="pb-20 pt-6 md:pb-28">
+        <section className="overflow-x-clip pb-20 pt-6 md:pb-28">
           <div className={wrap}>
-            <h2 className={h2} data-reveal>{d.title}</h2>
-            <p className="mt-4 max-w-[52ch] text-[1.125rem] text-soft" data-reveal>{d.body}</p>
+            <h2 className={`${h2} max-w-[16ch]`} data-words>{d.title}</h2>
+            <p className="mt-4 max-w-[58ch] text-[1.125rem] text-soft" data-reveal>{d.body}</p>
             <div className="relative mt-14">
               <svg
                 data-route
@@ -110,7 +91,7 @@ export default function Landing({ lang }: { lang: Lang }) {
               >
                 <path
                   d="M230 0 C230 260 230 330 480 420 S 790 640 770 1010 S 640 1330 470 1410 S 230 1560 230 1760"
-                  stroke="var(--pd-coral)"
+                  stroke="var(--pd-green)"
                   strokeWidth="5"
                   strokeDasharray="2 16"
                   strokeLinecap="round"
@@ -119,11 +100,17 @@ export default function Landing({ lang }: { lang: Lang }) {
               </svg>
               <div className="relative grid gap-20 md:gap-16">
                 {d.items.map((item, i) => (
-                  <div key={item.id} className={`grid items-center gap-8 md:grid-cols-2 md:gap-16 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`} data-reveal>
-                    <Phone video={`${item.id}-${lang}`} alt={item.alt} play={d.play} pause={d.pause} className="mx-auto w-[260px] md:w-[290px]" />
-                    <div className="mx-auto max-w-md rounded-3xl bg-sand md:p-6">
-                      <h3 className="text-[1.75rem] md:text-[2.5rem]">{item.title}</h3>
-                      <p className="mt-4 text-[1.125rem] text-soft">{item.body}</p>
+                  <div key={item.id} className={`grid items-center gap-8 md:grid-cols-2 md:gap-16 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
+                    <div data-tilt={i % 2 ? "1" : "-1"} className="mx-auto w-[270px] md:w-[300px]">
+                      <Scene alt={item.alt} play={d.play} pause={d.pause}>
+                        {item.id === "ask" ? <AskScreen lang={lang} /> : item.id === "guide" ? <GuideScreen lang={lang} /> : <ReelsScreen lang={lang} />}
+                      </Scene>
+                    </div>
+                    <div className="relative mx-auto max-w-md bg-sand md:p-6" data-reveal>
+                      <h3 className="text-[1.75rem] leading-[1.08] md:text-[2.5rem]">{lang === "en" ? `“${item.quote}”` : `«${item.quote}»`}</h3>
+                      <p className="mt-5 text-[1.25rem] font-semibold text-green-text">{item.name}</p>
+                      <p className="mt-2 text-[1.125rem] text-soft">{item.body}</p>
+                      <p className="mt-4 inline-block rounded-full bg-mint px-3.5 py-1.5 text-[0.9375rem] font-semibold text-green-text">{d.tag}</p>
                     </div>
                   </div>
                 ))}
@@ -135,10 +122,10 @@ export default function Landing({ lang }: { lang: Lang }) {
         {/* Offer */}
         <section className="bg-sand-2 py-20 md:py-28">
           <div className={wrap}>
-            <h2 className={`${h2} max-w-[16ch]`} data-reveal>{t.offer.title}</h2>
+            <h2 className={`${h2} max-w-[16ch]`} data-words>{t.offer.title}</h2>
             <div className="mt-10 grid gap-6 md:grid-cols-2">
-              <Ticket {...t.offer.traveler} tone="bg-coral text-ink" />
-              <Ticket {...t.offer.business} tone="bg-deep text-sand" />
+              <Ticket {...t.offer.traveler} tone="bg-button text-white" />
+              <Ticket {...t.offer.business} tone="bg-ink text-white" />
             </div>
             <p className="mt-6 text-[1.0625rem]">
               {t.offer.fine}{" "}
@@ -150,10 +137,10 @@ export default function Landing({ lang }: { lang: Lang }) {
         </section>
 
         {/* Businesses */}
-        <section id="business" className="overflow-hidden bg-deep py-20 text-sand md:py-28">
+        <section id="business" className="overflow-hidden bg-white py-20 md:py-28">
           <div className={wrap}>
-            <h2 className={h2} data-reveal>{t.business.title}</h2>
-            <p className="mt-5 max-w-[52ch] text-[1.125rem] text-sand/90" data-reveal>{t.business.body}</p>
+            <h2 className={h2} data-words>{t.business.title}</h2>
+            <p className="mt-5 max-w-[52ch] text-[1.125rem] text-soft" data-reveal>{t.business.body}</p>
             <Plans lang={lang} />
           </div>
         </section>
@@ -174,10 +161,10 @@ export default function Landing({ lang }: { lang: Lang }) {
         {/* FAQ */}
         <section id="faq" className="pb-20 md:pb-28">
           <div className={`${wrap} grid gap-10 md:grid-cols-[1fr_2fr]`}>
-            <h2 className={h2} data-reveal>{t.faq.title}</h2>
-            <div className="border-t-2 border-sand-2">
+            <h2 className={h2} data-words>{t.faq.title}</h2>
+            <div className="border-t-2 border-line">
               {t.faq.items.map((f) => (
-                <details key={f.q} className="group border-b-2 border-sand-2">
+                <details key={f.q} className="group border-b-2 border-line">
                   <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-[1.125rem] font-semibold [&::-webkit-details-marker]:hidden">
                     {f.q}
                     <svg width="20" height="20" viewBox="0 0 20 20" className="shrink-0 text-green-text transition-transform group-open:rotate-45" aria-hidden="true">
@@ -192,13 +179,14 @@ export default function Landing({ lang }: { lang: Lang }) {
         </section>
 
         {/* Last call */}
-        <section className="relative isolate overflow-hidden bg-deep py-24 text-sand md:py-32">
+        <section className="relative isolate overflow-hidden bg-ink py-24 md:py-32">
           <Image src="/photos/castillo-san-felipe-del-morro-2.webp" alt="" fill sizes="100vw" className="-z-10 object-cover" />
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(11,61,46,0.96)_20%,rgba(11,61,46,0.6)_100%)]" />
           <div className={wrap}>
-            <h2 className={h2} data-reveal>{t.final.title}</h2>
-            <p className="mb-8 mt-4 text-[1.125rem]" data-reveal>{t.final.body}</p>
-            <WaitlistForm lang={lang} />
+            <div className="max-w-xl rounded-3xl bg-white p-6 md:p-10" data-reveal>
+              <h2 className={h2}>{t.final.title}</h2>
+              <p className="mb-8 mt-4 text-[1.125rem] text-soft">{t.final.body}</p>
+              <WaitlistForm lang={lang} />
+            </div>
           </div>
         </section>
       </main>

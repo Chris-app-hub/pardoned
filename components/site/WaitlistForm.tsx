@@ -2,10 +2,35 @@
 
 import { useId, useRef, useState } from "react";
 import { copy, href, type Lang } from "@/lib/copy";
+import { PIN } from "./Logo";
 import { CONTACT_EMAIL, type PlanId } from "@/lib/offer";
 
 type Who = "traveler" | "business";
 type Status = "idle" | "loading" | "done" | "confirm" | "invalid_email" | "invalid_name" | "server";
+
+/** Pins that jump out of the card when someone joins. */
+function Burst() {
+  return (
+    <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/3">
+      {Array.from({ length: 14 }, (_, i) => {
+        const a = (i / 14) * Math.PI * 2;
+        const far = i % 2 ? 190 : 130;
+        return (
+          <svg
+            key={i}
+            width="24"
+            height="24"
+            viewBox="0 0 48 48"
+            className="burst absolute"
+            style={{ "--tx": `${Math.round(Math.cos(a) * far)}px`, "--ty": `${Math.round(Math.sin(a) * far)}px`, "--tr": `${i * 40 - 200}deg` } as React.CSSProperties}
+          >
+            <path d={PIN} fill={i % 3 === 0 ? "#f2b544" : "#1d9e75"} />
+          </svg>
+        );
+      })}
+    </span>
+  );
+}
 
 interface Props {
   lang: Lang;
@@ -18,9 +43,8 @@ interface Props {
 }
 
 const field =
-  "h-13 w-full rounded-[14px] border-2 border-transparent bg-white px-4 text-ink placeholder:text-[#74746c] focus:border-coral focus:outline-none aria-invalid:border-coral";
+  "h-13 w-full rounded-[14px] border-2 border-[#8f8b80] bg-white px-4 text-ink placeholder:text-[#6e6e67] focus:border-green focus:outline-none aria-invalid:border-error";
 
-/** Always sits on a dark green section. */
 export default function WaitlistForm({ lang, only, submitLabel, plan, onBusinessName }: Props) {
   const t = copy[lang].form;
   const id = useId();
@@ -78,7 +102,8 @@ export default function WaitlistForm({ lang, only, submitLabel, plan, onBusiness
 
   if (status === "done" || status === "confirm") {
     return (
-      <div role="status" className="rise max-w-md rounded-3xl bg-sand p-6 text-ink">
+      <div role="status" className="rise relative w-full max-w-md rounded-3xl bg-mint p-6 text-ink">
+        <Burst />
         <p className="font-display text-2xl font-bold tracking-tight">{t.okTitle}</p>
         <p className="mt-2">
           {status === "confirm" ? t.confirm : who === "business" ? t.okBusiness : t.okTraveler}
@@ -86,7 +111,7 @@ export default function WaitlistForm({ lang, only, submitLabel, plan, onBusiness
         <button
           type="button"
           onClick={share}
-          className="mt-5 min-h-11 cursor-pointer rounded-full bg-deep px-6 font-semibold text-sand transition-transform hover:scale-[1.03] active:scale-[0.98]"
+          className="mt-5 min-h-11 cursor-pointer rounded-full bg-ink px-6 font-semibold text-white transition-transform hover:scale-[1.03] active:scale-[0.98]"
         >
           {copied ? t.copied : t.share}
         </button>
@@ -98,15 +123,15 @@ export default function WaitlistForm({ lang, only, submitLabel, plan, onBusiness
     status === "invalid_email" ? t.errEmail : status === "invalid_name" ? t.errName : status === "server" ? t.errServer : null;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="w-full max-w-md text-left text-sand">
+    <form onSubmit={onSubmit} noValidate className="w-full max-w-md text-left text-ink">
       {!only && (
         <fieldset className="mb-3">
           <legend className="sr-only">{t.legend}</legend>
-          <div className="inline-flex rounded-full bg-black/25 p-1">
+          <div className="inline-flex rounded-full bg-sand-2 p-1">
             {(["traveler", "business"] as const).map((w) => (
               <label
                 key={w}
-                className="relative cursor-pointer rounded-full px-5 py-2 text-[0.9375rem] font-semibold transition-colors has-checked:bg-sand has-checked:text-deep has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-coral"
+                className="relative cursor-pointer rounded-full px-5 py-2 text-[0.9375rem] font-semibold transition-colors has-checked:bg-ink has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-green"
               >
                 <input
                   type="radio"
@@ -168,19 +193,19 @@ export default function WaitlistForm({ lang, only, submitLabel, plan, onBusiness
         <button
           type="submit"
           disabled={status === "loading"}
-          className="h-13 cursor-pointer rounded-full bg-coral px-7 font-semibold text-ink transition-transform hover:scale-[1.02] active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
+          className="h-13 cursor-pointer rounded-full bg-button px-7 font-semibold text-white transition-transform hover:scale-[1.02] active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
         >
           {status === "loading" ? t.sending : submitLabel ?? t.submit}
         </button>
       </div>
 
-      <p id={`${id}-err`} role="alert" className="mt-3 font-semibold text-[#ffc4b5] empty:hidden">
+      <p id={`${id}-err`} role="alert" className="mt-3 font-semibold text-error empty:hidden">
         {error}
         {status === "server" && (
           <>{" "}<a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</>
         )}
       </p>
-      <p className="mt-3 text-[0.875rem] text-sand/80">
+      <p className="mt-3 text-[0.875rem] text-soft">
         {t.note}{" "}
         <a href={href(lang, "/privacy")} className="underline underline-offset-2">{t.privacy}</a>
       </p>

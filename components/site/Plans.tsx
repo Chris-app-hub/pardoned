@@ -23,7 +23,7 @@ export default function Plans({ lang }: { lang: Lang }) {
             return (
               <label
                 key={id}
-                className="group relative flex cursor-pointer flex-col rounded-3xl bg-[#124a39] p-6 transition-colors has-checked:bg-sand has-checked:text-ink has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-coral"
+                className="group relative flex cursor-pointer flex-col rounded-3xl bg-sand p-6 transition-[background-color,color,transform] duration-300 hover:-translate-y-1 has-checked:bg-ink has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-green"
               >
                 <input
                   type="radio"
@@ -36,7 +36,7 @@ export default function Plans({ lang }: { lang: Lang }) {
                 <span className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-display text-[1.75rem] font-bold leading-tight tracking-tight">{p.name}</span>
                   {id === "local" && (
-                    <span className="rounded-full bg-coral px-3 py-1 text-[0.875rem] font-semibold text-ink">{t.pick}</span>
+                    <span className="rounded-full bg-mint px-3 py-1 text-[0.875rem] font-semibold text-green-text">{t.pick}</span>
                   )}
                 </span>
                 <span className="opacity-85">{p.line}</span>
@@ -48,7 +48,7 @@ export default function Plans({ lang }: { lang: Lang }) {
                   {p.features.map((f) => (
                     <span key={f} className="flex gap-2.5">
                       <svg width="18" height="18" viewBox="0 0 22 22" className="mt-0.5 shrink-0" aria-hidden="true">
-                        <path d="M4 11.5l4.5 4.5L18 6.5" fill="none" stroke="var(--pd-coral)" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+                        <path d="M4 11.5l4.5 4.5L18 6.5" fill="none" stroke="var(--pd-green)" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                       {f}
                     </span>
@@ -56,7 +56,7 @@ export default function Plans({ lang }: { lang: Lang }) {
                 </span>
                 <span aria-hidden="true" className="mt-auto pt-6">
                   <span className="block rounded-full border-2 border-current py-2.5 text-center font-semibold group-has-checked:hidden">{t.choose}</span>
-                  <span className="hidden rounded-full border-2 border-deep bg-deep py-2.5 text-center font-semibold text-sand group-has-checked:block">{t.selected}</span>
+                  <span className="hidden rounded-full border-2 border-green bg-button py-2.5 text-center font-semibold text-white group-has-checked:block">{t.selected}</span>
                 </span>
               </label>
             );
@@ -67,23 +67,23 @@ export default function Plans({ lang }: { lang: Lang }) {
       <div className="mt-16 grid items-center gap-12 md:grid-cols-2">
         <figure className="mx-auto w-[280px] md:w-[300px]">
           {PLAN_IDS.map((id) => (
-            <div key={id} hidden={plan !== id} data-plan={id} role="img" aria-label={`${t.preview.title}: ${t.plans[id].name}. ${t.plans[id].shows}`}>
+            <div key={id} hidden={plan !== id} data-plan={id} className="swap" role="img" aria-label={`${t.preview.title}: ${t.plans[id].name}. ${t.plans[id].shows}`}>
               <Preview lang={lang} plan={id} name={shown} />
             </div>
           ))}
-          <figcaption className="mt-4 text-center text-[0.9375rem] text-sand/80">{t.preview.note}</figcaption>
+          <figcaption className="mt-4 text-center text-[0.9375rem] text-soft">{t.preview.note}</figcaption>
         </figure>
         <div>
           <h3 className="text-[1.75rem] md:text-[2.5rem]">{t.preview.title}</h3>
           {PLAN_IDS.map((id) => (
             <div key={id} hidden={plan !== id} data-plan={id}>
-              <p className="mt-4 max-w-[46ch] text-[1.125rem] text-sand/90">{t.plans[id].shows}</p>
+              <p className="mt-4 max-w-[46ch] text-[1.125rem] text-soft">{t.plans[id].shows}</p>
               <p className="mt-6 max-w-[46ch] text-[1.125rem] font-semibold">{t.chosen(t.plans[id].name, OFFER.businessPlans[id])}</p>
             </div>
           ))}
-          <p className="mb-6 mt-2 text-sand/80">{t.preview.hint}</p>
+          <p className="mb-6 mt-2 text-soft">{t.preview.hint}</p>
           <WaitlistForm lang={lang} only="business" submitLabel={t.submit} plan={plan} onBusinessName={setName} />
-          <p className="mt-3 max-w-md text-[0.875rem] text-sand/80">{t.switchNote}</p>
+          <p className="mt-3 max-w-md text-[0.875rem] text-soft">{t.switchNote}</p>
         </div>
       </div>
     </>
@@ -119,9 +119,9 @@ function Preview({ lang, plan, name }: { lang: Lang; plan: PlanId; name: string 
       <div className="relative aspect-[540/1100] overflow-hidden rounded-[34px] bg-[#f7f4ef] text-[0.875rem] leading-snug text-ink">
         {plan === "semilla" && (
           <div className="grid gap-3 p-4 pt-6">
-            <p className="font-display text-[1.5rem] font-bold tracking-tight">{t.list}</p>
+            <p className="text-[1.5rem] font-bold tracking-tight">{t.list}</p>
             <Row />
-            <div className="rounded-2xl ring-3 ring-coral">
+            <div className="rounded-2xl ring-3 ring-green">
               <Row>{photo(1, "size-16 shrink-0 rounded-xl")}<span className="min-w-0">{biz}{where}</span></Row>
             </div>
             <Row /><Row /><Row />
@@ -133,13 +133,13 @@ function Preview({ lang, plan, name }: { lang: Lang; plan: PlanId; name: string 
             {photo(1, "h-[165px] w-full rounded-b-2xl")}
             <div className="mt-1.5 grid grid-cols-2 gap-1.5">{photo(2, "h-[84px] w-full rounded-xl")}{photo(3, "h-[84px] w-full rounded-xl")}</div>
             <div className="p-4">
-              <strong data-biz className="block truncate font-display text-[1.375rem] font-bold leading-tight tracking-tight">{name}</strong>
+              <strong data-biz className="block truncate text-[1.375rem] font-bold leading-tight tracking-tight">{name}</strong>
               {where}
               <p className="mt-1.5">{t.tagline}</p>
               <div className="mt-3 grid grid-cols-2 gap-2 text-center text-[0.8125rem] font-semibold">
                 <span className="rounded-full bg-white py-2">{t.call}</span>
                 <span className="rounded-full bg-white py-2">{t.web}</span>
-                <span className="col-span-2 rounded-full bg-[#137052] py-2.5 text-white">{t.go}</span>
+                <span className="col-span-2 rounded-full bg-button py-2.5 text-white">{t.go}</span>
               </div>
               <p className="mt-4 font-semibold">{t.hours}</p>
               {t.days.map((d, i) => (
@@ -151,12 +151,12 @@ function Preview({ lang, plan, name }: { lang: Lang; plan: PlanId; name: string 
 
         {plan === "vecino" && (
           <div className="p-4 pt-6">
-            <p className="font-display text-[1.375rem] font-bold leading-[1.1] tracking-tight">{t.home}</p>
-            <div className="relative mt-4 overflow-hidden rounded-2xl bg-white ring-3 ring-coral">
+            <p className="text-[1.375rem] font-bold leading-[1.1] tracking-tight">{t.home}</p>
+            <div className="relative mt-4 overflow-hidden rounded-2xl bg-white ring-3 ring-green">
               {photo(1, "h-[190px] w-full")}
               <span className="absolute left-2.5 top-2.5 rounded-full bg-white px-2.5 py-1 text-[0.75rem] font-semibold">{t.sponsored}</span>
               <span className="block p-3">
-                <strong data-biz className="block truncate font-display text-[1.125rem] font-bold leading-tight">{name}</strong>
+                <strong data-biz className="block truncate text-[1.125rem] font-bold leading-tight">{name}</strong>
                 {where}
               </span>
             </div>

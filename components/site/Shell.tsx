@@ -21,7 +21,7 @@ export default function Shell({ lang, children }: { lang: Lang; children: React.
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-coral focus:px-5 focus:py-3 focus:text-ink"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-button focus:px-5 focus:py-3 focus:text-white"
         >
           {copy[lang].nav.skip}
         </a>

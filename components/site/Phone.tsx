@@ -42,7 +42,7 @@ export default function Phone({ video, alt, play, pause, className = "" }: Props
   };
 
   return (
-    <div className={`relative rounded-[44px] bg-ink p-2.5 shadow-[0_30px_60px_-20px_rgba(11,61,46,0.55)] ${className}`}>
+    <div className={`relative rounded-[44px] bg-ink p-2.5 shadow-[0_30px_60px_-20px_rgba(26,26,24,0.45)] ${className}`}>
       <video
         ref={ref}
         className="block aspect-[540/1168] w-full rounded-[34px] bg-sand object-cover"
@@ -61,7 +61,7 @@ export default function Phone({ video, alt, play, pause, className = "" }: Props
         type="button"
         onClick={toggle}
         aria-label={playing ? pause : play}
-        className="absolute -bottom-3 -right-3 grid size-12 cursor-pointer place-items-center rounded-full bg-sand text-deep shadow-md transition-transform hover:scale-105"
+        className="absolute -bottom-3 -right-3 grid size-12 cursor-pointer place-items-center rounded-full bg-white text-ink shadow-md transition-transform hover:scale-105"
       >
         <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
           {playing ? <path d="M4 3h3.5v12H4zM10.5 3H14v12h-3.5z" /> : <path d="M5 2.5v13l10.5-6.5z" />}
