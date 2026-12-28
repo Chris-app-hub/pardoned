@@ -7,12 +7,13 @@ export const OFFER: {
   travelerFreeMonths: number;
   travelerPricePerMonth: string;
   businessFreeMonths: number;
-  businessPlans: Record<PlanId, string>;
+  /** Founding prices. null means free. */
+  businessPlans: Record<PlanId, string | null>;
 } = {
   travelerFreeMonths: 3,
   travelerPricePerMonth: "$5",
   businessFreeMonths: 1,
-  businessPlans: { semilla: "$49", local: "$99", vecino: "$149" },
+  businessPlans: { semilla: null, local: "$29", vecino: "$79" },
 };
 
 export const CONTACT_EMAIL = "christian@padonde.co";

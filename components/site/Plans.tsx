@@ -43,8 +43,8 @@ export default function Plans({ lang }: { lang: Lang }) {
                 </span>
                 <span className="opacity-85">{p.line}</span>
                 <span className="mt-4 flex items-baseline gap-2">
-                  <span className="font-display text-[3rem] font-extrabold leading-none tracking-tight">{OFFER.businessPlans[id]}</span>
-                  <span className="opacity-85">{t.perMonth}</span>
+                  <span className="font-display text-[3rem] font-extrabold leading-none tracking-tight">{OFFER.businessPlans[id] ?? t.free}</span>
+                  {OFFER.businessPlans[id] && <span className="opacity-85">{t.perMonth}</span>}
                 </span>
                 <span className="mt-5 grid gap-2 text-[1rem] leading-snug">
                   {p.features.map((f) => (

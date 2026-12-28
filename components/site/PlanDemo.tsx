@@ -122,6 +122,12 @@ export default function PlanDemo({ lang, plan, name }: { lang: Lang; plan: PlanI
               </div>
             )}
             {full && (
+              <div className="mt-[0.9em] rounded-[1.1em] bg-[#fdf0d3] p-[0.9em]">
+                <span className="block text-[0.86em] text-[#6b4a00]">{t.dealTag}</span>
+                <strong className="block text-[1.1em] font-semibold leading-tight">{t.deal}</strong>
+              </div>
+            )}
+            {full && (
               <div className={`${tile} mt-[0.9em] p-[0.9em]`}>
                 <strong className="font-semibold">{t.menu}</strong>
                 {t.dishes.map(([dish, price]) => (

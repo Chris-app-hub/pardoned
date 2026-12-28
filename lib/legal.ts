@@ -107,11 +107,11 @@ const termsEn: LegalDoc = {
     ] },
     { id: "offer", heading: "The launch offer", body: [
       `Travelers who join before launch day get ${enM(T)} free of the paid traveler plan. We plan to charge about ${OFFER.travelerPricePerMonth} a month for it.`,
-      `Local businesses that join before launch day get ${enM(B)} free of the business plan they choose. The plans we have in mind are Semilla at ${P.semilla}, Local at ${P.local} and Vecino at ${P.vecino} a month. The plan you pick on the waitlist only tells us your interest. You confirm or change it at launch.`,
+      `Local businesses: the Semilla plan is free. Businesses that join before launch day get ${enM(B)} free of Local (${P.local} a month) or Vecino (${P.vecino} a month), and keep the monthly price shown here on the day they joined for their first 12 paid months. The plan you pick on the waitlist only tells us your interest. You confirm or change it at launch.`,
       "What each plan includes is shown on this website as it is planned today. We will show the final list before you agree to pay. Paid placement in the app will be marked as sponsored.",
       "To use it, create your account with the same email you used here. It is one offer per person or business. It has no cash value and cannot be sold or passed to someone else.",
       "You do not need a card to join the waitlist. We will never charge you unless you choose a plan and agree to its price first. We will show you the price, the date of the first charge and how to cancel before you agree.",
-      "Prices are plans, not promises, and may change before launch. The free months on the list will not.",
+      "Other prices are plans, not promises, and may change before launch. The free months and the first-year price for businesses that already joined will not.",
     ] },
     { heading: "Launch date", body: [
       "We are working to launch PaDonde, but we do not promise a date or a specific feature. If we never launch a paid plan, there is nothing to redeem and you owe nothing.",
@@ -143,11 +143,11 @@ const termsEs: LegalDoc = {
     ] },
     { id: "offer", heading: "La oferta de lanzamiento", body: [
       `Los viajeros que se unan antes del día de lanzamiento reciben ${esM(T)} gratis del plan pago de viajero. Pensamos cobrarlo a unos ${OFFER.travelerPricePerMonth} al mes.`,
-      `Los negocios locales que se unan antes del día de lanzamiento reciben ${esM(B)} gratis del plan de negocio que escojan. Los planes que tenemos pensados son Semilla a ${P.semilla}, Local a ${P.local} y Vecino a ${P.vecino} al mes. El plan que escoges en la lista solo nos dice tu interés. Lo confirmas o lo cambias cuando lancemos.`,
+      `Negocios locales: el plan Semilla es gratis. Los negocios que se unan antes del día de lanzamiento reciben ${esM(B)} gratis de Local (${P.local} al mes) o Vecino (${P.vecino} al mes), y mantienen el precio mensual que aparece aquí el día que se unieron durante sus primeros 12 meses pagos. El plan que escoges en la lista solo nos dice tu interés. Lo confirmas o lo cambias cuando lancemos.`,
       "Lo que incluye cada plan aparece en esta página como está pensado hoy. Te enseñaremos la lista final antes de que aceptes pagar. Los puestos pagos en la app se marcarán como patrocinados.",
       "Para usarla, crea tu cuenta con el mismo email que usaste aquí. Es una oferta por persona o negocio. No tiene valor en efectivo y no se puede vender ni pasar a otra persona.",
       "No necesitas tarjeta para unirte a la lista. Nunca te cobraremos si no escoges un plan y aceptas su precio primero. Antes de que aceptes, te mostraremos el precio, la fecha del primer cobro y cómo cancelar.",
-      "Los precios son planes, no promesas, y pueden cambiar antes del lanzamiento. Los meses gratis de la lista no cambian.",
+      "Los demás precios son planes, no promesas, y pueden cambiar antes del lanzamiento. Los meses gratis y el precio del primer año para los negocios que ya se unieron no cambian.",
     ] },
     { heading: "Fecha de lanzamiento", body: [
       "Estamos trabajando para lanzar PaDonde, pero no prometemos una fecha ni una función específica. Si nunca lanzamos un plan pago, no hay nada que redimir y no debes nada.",
