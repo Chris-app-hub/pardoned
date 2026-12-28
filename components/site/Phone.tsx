@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Device from "./Device";
 
 interface Props {
   /** File name in /public/video without extension. */
@@ -42,21 +43,24 @@ export default function Phone({ video, alt, play, pause, className = "" }: Props
   };
 
   return (
-    <div className={`relative rounded-[44px] bg-ink p-2.5 shadow-[0_30px_60px_-20px_rgba(26,26,24,0.45)] ${className}`}>
-      <video
-        ref={ref}
-        className="block aspect-[540/1168] w-full rounded-[34px] bg-sand object-cover"
-        poster={`/video/${video}.webp`}
-        muted
-        loop
-        playsInline
-        preload="none"
-        aria-label={alt}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-      >
-        <source src={`/video/${video}.mp4`} type="video/mp4" />
-      </video>
+    <div className={`relative ${className}`}>
+      <Device>
+        <video
+          ref={ref}
+          className="absolute inset-x-0 bottom-0 block w-full object-cover"
+          style={{ aspectRatio: "540 / 1102" }}
+          poster={`/video/${video}.webp`}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-label={alt}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+        >
+          <source src={`/video/${video}.mp4`} type="video/mp4" />
+        </video>
+      </Device>
       <button
         type="button"
         onClick={toggle}

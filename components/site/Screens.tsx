@@ -10,7 +10,7 @@ import { PIN } from "./Logo";
 
 function Top() {
   return (
-    <div className="flex items-center gap-[0.4em] border-b border-line px-[1.1em] pb-[0.7em] pt-[1.5em]">
+    <div className="flex items-center gap-[0.4em] border-b border-line px-[1.1em] pb-[0.6em] pt-[2.9em]">
       <svg viewBox="0 0 48 48" className="size-[1.7em]"><path d={PIN} fill="#1d9e75" /></svg>
       <span className="text-[1.1em] font-bold">PaDonde</span>
     </div>
@@ -37,10 +37,12 @@ export function AskScreen({ lang }: { lang: Lang }) {
                 <svg viewBox="0 0 48 48" className="size-[1.7em]"><path d={PIN} fill="#1d9e75" /></svg>
               </span>
               <span className="min-w-0 flex-1">
-                <strong className="block truncate font-semibold leading-tight">{name}</strong>
+                <strong className="block font-semibold leading-tight">{name}</strong>
                 <span className="block truncate text-[0.85em] text-soft">{kind}</span>
               </span>
-              <span className="rounded-full bg-button px-[0.9em] py-[0.45em] text-[0.85em] font-semibold text-white">{t.call}</span>
+              <span className="grid size-[2.3em] shrink-0 place-items-center rounded-full bg-button">
+                <svg viewBox="0 0 24 24" className="size-[1.25em]" fill="#fff"><path d="M6 3h3l1.5 4.5L8.5 9a12 12 0 0 0 6.5 6.5l1.5-2L21 15v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z" /></svg>
+              </span>
             </div>
           ))}
         </div>
@@ -97,8 +99,8 @@ export function ReelsScreen({ lang }: { lang: Lang }) {
         {[0, 1, 2, 0].map((n, i) => (
           <div key={i} className="relative h-full overflow-clip border-y-3 border-ink bg-ink">
             <Image src={clips[n]} alt="" fill sizes="600px" loading="eager" className="s-zoom object-cover" />
-            <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.35),transparent_22%,transparent_45%,rgba(0,0,0,0.82))]" />
-            <span className="absolute left-[1.1em] top-[1.3em] rounded-full bg-white px-[0.9em] py-[0.35em] text-[0.88em] font-semibold text-ink">{t.sample}</span>
+            <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.5),transparent_20%,transparent_45%,rgba(0,0,0,0.82))]" />
+            <span className="absolute left-[1.1em] top-[3.1em] rounded-full bg-white px-[0.9em] py-[0.35em] text-[0.88em] font-semibold text-ink">{t.sample}</span>
             <div className="absolute bottom-[8.4em] right-[0.9em] grid gap-[1em]">
               <span className="s-heart grid size-[2.7em] place-items-center rounded-full bg-black/45">
                 <svg viewBox="0 0 24 24" className="size-[1.5em]" fill="#ff6b6b"><path d="M12 21S3 15.2 3 8.9A4.9 4.9 0 0 1 12 6a4.9 4.9 0 0 1 9 2.9C21 15.2 12 21 12 21z" /></svg>

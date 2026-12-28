@@ -80,7 +80,7 @@ export default function Landing({ lang }: { lang: Lang }) {
                 {d.items.map((item, i) => (
                   <div key={item.id} className={`grid items-center gap-8 md:grid-cols-2 md:gap-16 ${i % 2 ? "md:[&>*:first-child]:order-2" : ""}`}>
                     <div data-tilt={i % 2 ? "1" : "-1"} className="mx-auto w-[270px] md:w-[300px]">
-                      <Scene alt={item.alt} play={d.play} pause={d.pause}>
+                      <Scene alt={item.alt} play={d.play} pause={d.pause} over={item.id === "reels"}>
                         {item.id === "ask" ? <AskScreen lang={lang} /> : item.id === "guide" ? <GuideScreen lang={lang} /> : <ReelsScreen lang={lang} />}
                       </Scene>
                     </div>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { copy, type Lang } from "@/lib/copy";
+import Device from "./Device";
 import Phone from "./Phone";
 import { AskScreen, ReelsScreen } from "./Screens";
 
@@ -14,8 +15,8 @@ const photos = [
 function Side({ label, side, children }: { label: string; side: -1 | 1; children: React.ReactNode }) {
   return (
     <div className="open-phone side" aria-hidden="true" style={{ "--s": side } as React.CSSProperties}>
-      <div className="screen-frame">{children}</div>
-      <p className="absolute -top-5 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-[1rem] font-semibold shadow-md md:block">{label}</p>
+      <Device over={side === 1}>{children}</Device>
+      <p className="absolute -top-14 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-[1rem] font-semibold shadow-md md:block">{label}</p>
     </div>
   );
 }

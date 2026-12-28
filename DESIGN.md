@@ -42,6 +42,8 @@ Three moments: a canceled reservation (text box), a town you don't know (guide),
 
 ## Images
 - Only real Puerto Rico places and real app screens. No stock tourists, no AI images.
+- Phones use `Device.tsx`: metal edge, side buttons, camera cutout, status bar. No brand logos on them.
+- The restaurants and tours row shows only places with a real photo of their own.
 - Every photo needs its author and licence in `lib/credits.json`.
 
 ## Honesty rules

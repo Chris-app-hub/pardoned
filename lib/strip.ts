@@ -2,7 +2,7 @@
  * Moves the photo strip at one slow, steady speed. Scrolling the page never
  * changes that speed. People can drag or swipe it; it waits a moment and then
  * drifts again. With the keyboard: arrows move it, the space bar stops it.
- * The list is printed twice, so it can loop forever in both directions.
+ * The list is printed three times, so it fills wide screens and can loop forever in both directions.
  */
 const DRIFT = 26; // pixels per second
 const WAIT = 2500; // milliseconds to rest after someone moves it

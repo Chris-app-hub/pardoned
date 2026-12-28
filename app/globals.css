@@ -228,11 +228,28 @@
   }
 }
 
+/* ---------- The phone (Device.tsx) ----------
+   Every size follows the phone's width, so it looks the same big or small. */
+.device { position: relative; container-type: inline-size; }
+.device-key { position: absolute; width: 1.4cqw; border-radius: 1cqw; background: linear-gradient(90deg, #55555a, #2c2c2f); }
+.device-key.left-0 { left: -0.9cqw; }
+.device-key.right-0 { right: -0.9cqw; }
+.device-body {
+  position: relative; padding: 3.4cqw; border-radius: 17cqw;
+  background: #0c0c0d;
+  box-shadow: inset 0 0 0 0.7cqw #6d6d72, inset 0 0 0 1.3cqw #2a2a2d, 0 30px 60px -20px rgba(26, 26, 24, 0.45);
+}
+.device-glass { position: relative; aspect-ratio: 540 / 1168; overflow: clip; border-radius: 13.6cqw; background: var(--pd-sand); }
+.device-status {
+  position: absolute; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; justify-content: space-between;
+  height: 11.4cqw; padding: 1.4cqw 7cqw 0; font-size: 4cqw; font-weight: 650; line-height: 1; pointer-events: none;
+}
+.device-camera { position: absolute; left: 50%; top: 2.7cqw; width: 26cqw; height: 7.6cqw; translate: -50% 0; border-radius: 9cqw; background: #000; }
+
 /* ---------- App previews (Screens.tsx) ----------
    Sizes are in em and follow the phone's width. Every loop lasts the same time.
    Without animation each screen shows its finished state. */
-.screen-frame { border-radius: 44px; background: var(--pd-ink); padding: 10px; box-shadow: 0 30px 60px -20px rgba(26, 26, 24, 0.45); }
-.screen { container-type: inline-size; aspect-ratio: 540 / 1168; overflow: clip; border-radius: 34px; background: var(--pd-sand); color: var(--pd-ink); }
+.screen { height: 100%; background: var(--pd-sand); color: var(--pd-ink); }
 .screen > div { position: relative; height: 100%; font-size: 5.1cqw; line-height: 1.35; }
 
 @keyframes s1 { 0%, 3% { opacity: 0; transform: translateY(1.2em) scale(0.94); } 7%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
@@ -276,6 +293,20 @@
 [data-scene][data-playing="false"] * { animation-play-state: paused !important; }
 /* Off screen: rewind, so it always starts from the beginning */
 [data-scene][data-playing="off"] * { animation: none !important; }
+
+/* ---------- Business plan demos (PlanDemo.tsx) ----------
+   Find it, tap it, see the page. Without animation: the page. */
+.plan-demo { container-type: size; isolation: isolate; position: absolute; inset: 0; overflow: clip; }
+.plan-find, .plan-page { position: absolute; inset: 0; overflow: clip; background: var(--pd-sand); font-size: 4.9cqw; line-height: 1.35; }
+.plan-tap { position: absolute; left: 62%; top: 50%; width: 3.4em; height: 3.4em; margin: -1.7em; border-radius: 50%; background: rgba(26, 26, 24, 0.35); opacity: 0; }
+@keyframes plan-tap { 0%, 11% { opacity: 0; transform: scale(1.8); } 15% { opacity: 1; transform: scale(1); } 18% { opacity: 1; transform: scale(0.75); } 22%, 100% { opacity: 0; transform: scale(1.4); } }
+@keyframes plan-find { 0% { opacity: 0; transform: none; } 3%, 19% { opacity: 1; transform: none; } 25%, 100% { transform: translateX(-28%); } }
+@keyframes plan-page { 0%, 19% { opacity: 1; transform: translateX(100%); } 25%, 95% { opacity: 1; transform: none; } 99% { opacity: 0; transform: none; } 100% { opacity: 0; transform: translateX(100%); } }
+@keyframes plan-scroll { 0%, 38% { transform: none; } 72%, 100% { transform: translateY(calc(-100% + 100cqh)); } }
+[data-scene] .plan-tap { animation: plan-tap 11s infinite both; }
+[data-scene] .plan-find { animation: plan-find 11s infinite both; }
+[data-scene] .plan-page { animation: plan-page 11s cubic-bezier(0.3, 0.8, 0.3, 1) infinite both; }
+[data-scene] .plan-scroll { animation: plan-scroll 11s ease-in-out infinite both; }
 
 /* Photo strip. lib/strip.ts moves it. Up and down swipes still scroll the page. */
 .strip-wrap { overflow: clip; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
