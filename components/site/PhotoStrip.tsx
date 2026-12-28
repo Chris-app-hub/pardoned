@@ -29,7 +29,7 @@ function Cards({ lang, hidden = false }: { lang: Lang; hidden?: boolean }) {
 
 /** Restaurants and tours, drifting slowly. It can be dragged or swiped. */
 export default function PhotoStrip({ lang }: { lang: Lang }) {
-  const label = copy[lang].places.label;
+  const { label, note } = copy[lang].places;
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => (ref.current ? startStrip(ref.current) : undefined), []);
 
@@ -43,6 +43,7 @@ export default function PhotoStrip({ lang }: { lang: Lang }) {
           <Cards lang={lang} hidden />
         </div>
       </div>
+      <p className="mx-auto mt-5 max-w-6xl px-5 text-[0.9375rem] text-soft md:px-8">{note}</p>
     </>
   );
 }

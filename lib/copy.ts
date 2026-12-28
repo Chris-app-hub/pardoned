@@ -50,7 +50,7 @@ const en = {
     errName: "Add your business name.",
     errServer: "We couldn't save that. Try again in a minute, or write to",
   },
-  places: { label: "Restaurants and tours already in PaDonde" },
+  places: { label: "Places you can find in PaDonde", note: "Listed for travelers. Not partners or sponsors." },
   demos: {
     title: "For when you don't know where to go.",
     body: "Three moments we built PaDonde for. The road trip builder already works in the app. These screens show where we're taking it.",
@@ -244,7 +244,7 @@ const es: Copy = {
     errName: "Escribe el nombre de tu negocio.",
     errServer: "No pudimos guardarlo. Trata otra vez en un minuto o escribe a",
   },
-  places: { label: "Restaurantes y tours que ya están en PaDonde" },
+  places: { label: "Lugares que puedes encontrar en PaDonde", note: "Están en la lista para viajeros. No son socios ni auspiciadores." },
   demos: {
     title: "Pa' cuando no sabes pa' dónde coger.",
     body: "Tres momentos para los que hicimos PaDonde. El generador de road trips ya funciona en la app. Estas pantallas enseñan hacia dónde va.",
