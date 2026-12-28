@@ -32,7 +32,7 @@ export default function Landing({ lang }: { lang: Lang }) {
   return (
     <>
       <Nav lang={lang} />
-      <main id="main">
+      <main id="main" className="overflow-x-clip">
         <Opening lang={lang} />
 
         {/* Join */}
@@ -99,7 +99,7 @@ export default function Landing({ lang }: { lang: Lang }) {
         </section>
 
         {/* Offer */}
-        <section className="overflow-x-clip bg-sand-2 py-20 md:py-28">
+        <section className="bg-sand-2 py-20 md:py-28">
           <div className={wrap}>
             <h2 className={`${h2} max-w-[16ch]`} data-words>{t.offer.title}</h2>
             <div className="mt-10 grid gap-6 md:grid-cols-2">
