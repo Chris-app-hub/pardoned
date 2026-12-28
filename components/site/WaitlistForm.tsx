@@ -7,7 +7,7 @@ import { CONTACT_EMAIL, type PlanId } from "@/lib/offer";
 import { visitSource } from "@/lib/source";
 
 type Who = "traveler" | "business";
-type Status = "idle" | "loading" | "done" | "confirm" | "invalid_email" | "invalid_name" | "server";
+type Status = "idle" | "loading" | "done" | "confirm" | "invalid_email" | "invalid_name" | "too_many" | "server";
 
 /** Pins that jump out of the card when someone joins. */
 function Burst() {
@@ -82,7 +82,7 @@ export default function WaitlistForm({ lang, only, submitLabel, plan, onBusiness
       });
       const out = await res.json().catch(() => ({}));
       if (res.ok) setStatus(out.confirm ? "confirm" : "done");
-      else setStatus(out.error === "invalid_email" || out.error === "invalid_name" ? out.error : "server");
+      else setStatus(["invalid_email", "invalid_name", "too_many"].includes(out.error) ? out.error : "server");
     } catch {
       setStatus("server");
     }
@@ -121,7 +121,7 @@ export default function WaitlistForm({ lang, only, submitLabel, plan, onBusiness
   }
 
   const error =
-    status === "invalid_email" ? t.errEmail : status === "invalid_name" ? t.errName : status === "server" ? t.errServer : null;
+    status === "invalid_email" ? t.errEmail : status === "invalid_name" ? t.errName : status === "too_many" ? t.errMany : status === "server" ? t.errServer : null;
 
   return (
     <form onSubmit={onSubmit} noValidate className="w-full max-w-md text-left text-ink">
@@ -202,7 +202,7 @@ export default function WaitlistForm({ lang, only, submitLabel, plan, onBusiness
 
       <p id={`${id}-err`} role="alert" className="mt-3 font-semibold text-error empty:hidden">
         {error}
-        {status === "server" && (
+        {(status === "server" || status === "too_many") && (
           <>{" "}<a className="underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</>
         )}
       </p>

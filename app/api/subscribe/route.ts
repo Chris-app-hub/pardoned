@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
+import { visitorIp, waitFor } from "@/lib/limit";
 import { PLAN_IDS } from "@/lib/offer";
 import { isSource } from "@/lib/source";
 
@@ -41,6 +42,13 @@ export async function POST(req: Request) {
   const businessName =
     typeof body.businessName === "string" ? body.businessName.trim().slice(0, 120) : "";
   if (type === "business" && !businessName) return fail("invalid_name", 400);
+
+  // Only signups that would reach Mailchimp count, so typos are free.
+  const wait = waitFor(visitorIp(req.headers));
+  if (wait) {
+    console.warn("waitlist: too many signups from one connection");
+    return NextResponse.json({ error: "too_many" }, { status: 429, headers: { "Retry-After": String(wait) } });
+  }
 
   const apiKey = process.env.MAILCHIMP_API_KEY ?? process.env.mailchimp_api_key;
   const listId = process.env.MAILCHIMP_AUDIENCE_ID ?? process.env.mailchimp_audience_id;
