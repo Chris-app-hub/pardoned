@@ -96,7 +96,7 @@ export function ReelsScreen({ lang }: { lang: Lang }) {
       <div className="s-feed text-white [&>div]:h-full">
         {[0, 1, 2, 0].map((n, i) => (
           <div key={i} className="relative h-full overflow-clip border-y-3 border-ink bg-ink">
-            <Image src={clips[n]} alt="" fill sizes="600px" className="s-zoom object-cover" />
+            <Image src={clips[n]} alt="" fill sizes="600px" loading="eager" className="s-zoom object-cover" />
             <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.35),transparent_22%,transparent_45%,rgba(0,0,0,0.82))]" />
             <span className="absolute left-[1.1em] top-[1.3em] rounded-full bg-white px-[0.9em] py-[0.35em] text-[0.88em] font-semibold text-ink">{t.sample}</span>
             <div className="absolute bottom-[8.4em] right-[0.9em] grid gap-[1em]">

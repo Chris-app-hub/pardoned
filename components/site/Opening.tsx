@@ -57,7 +57,7 @@ export default function Opening({ lang }: { lang: Lang }) {
 
         {photos.map((p, i) =>
           float(p.src, i, p.x, p.y, p.r, p.z, p.cls,
-            <Image src={`/photos/${p.src}.webp`} alt="" width={416} height={312} sizes="208px" className="aspect-[4/3] w-full rounded-2xl border-4 border-white object-cover shadow-[0_18px_40px_-16px_rgba(26,26,24,0.5)]" />
+            <Image src={`/photos/${p.src}.webp`} alt="" width={416} height={312} sizes="208px" loading="eager" className="aspect-[4/3] w-full rounded-2xl border-4 border-white object-cover shadow-[0_18px_40px_-16px_rgba(26,26,24,0.5)]" />
           )
         )}
         {float("trip", 4, "max(-17vw, -235px)", "12svh", "-4deg", 50, "hidden md:block",

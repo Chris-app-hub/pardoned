@@ -264,10 +264,10 @@
 [data-scene] .s-heart { animation: heart 4s infinite; }
 [data-scene][data-playing="false"] * { animation-play-state: paused !important; }
 
-/* Photo strip: the list is printed twice, so half its width is one loop */
-@keyframes strip { to { transform: translateX(-50%); } }
-.strip { animation: strip 70s linear infinite; }
-.strip-wrap:hover .strip, .strip-wrap:focus-within .strip { animation-play-state: paused; }
+/* Photo strip. lib/strip.ts moves it. Up and down swipes still scroll the page. */
+.strip-wrap { overflow: clip; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.strip-wrap[data-drag] { cursor: grabbing; }
+.strip { will-change: transform; }
 
 /* The dashed route is uncovered from the top as you scroll */
 .route { clip-path: inset(0 0 calc(100% - var(--route, 100%)) 0); }
@@ -289,11 +289,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rise, .swap, .stage *, .strip { animation: none !important; }
+  .rise, .swap, .stage * { animation: none !important; }
   /* The previews wait for a tap on the play button */
   [data-scene]:not([data-playing="true"]) * { animation: none !important; }
   .burst, .float, .open-back { display: none; }
-  .strip-wrap { overflow-x: auto !important; }
   /* No pinned scene: the title, then the three phones in a row */
   .stage { padding: 120px 0 60px; }
   .stage > .open-head { position: static; }

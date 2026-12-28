@@ -1,13 +1,13 @@
-/** Photos for the moving strip. Credits live in credits.json. */
+/** Photos for the moving strip. `blur` is a tiny copy shown while the photo loads. Credits live in credits.json. */
 export const places = [
-  { src: "/photos/castillo-san-felipe-del-morro-2.webp", name: "El Morro", town: "San Juan" },
-  { src: "/photos/playa-buye-1.webp", name: "Playa Buyé", town: "Cabo Rojo" },
-  { src: "/photos/bosque-estatal-de-toro-negro-1.webp", name: "Toro Negro", town: "Cordillera Central" },
-  { src: "/photos/cueva-del-indio-2.webp", name: "Cueva del Indio", town: "Arecibo" },
-  { src: "/photos/las-salinas-de-cabo-rojo-2.webp", name: "Las Salinas", town: "Cabo Rojo" },
-  { src: "/photos/faro-de-punta-tuna-1.webp", name: "Punta Tuna", town: "Maunabo" },
-  { src: "/photos/playa-puerto-nuevo-1.webp", name: "Puerto Nuevo", town: "Vega Baja" },
-  { src: "/photos/lago-dos-bocas-1.webp", name: "Lago Dos Bocas", town: "Utuado" },
-  { src: "/photos/balneario-de-boqueron-1.webp", name: "Boquerón", town: "Cabo Rojo" },
-  { src: "/photos/crash-boat-beach-2.webp", name: "Crash Boat", town: "Aguadilla" },
+  { src: "/photos/castillo-san-felipe-del-morro-2.webp", blur: "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAQCdASoQAAoAA4BaJZACdACzQRVCQAAA/kZffc0YZl1pERT3BQCGScCOtgIEvjyPGYZvS+YRr+XWRTVVteHPgYvvgAAA", name: "El Morro", town: "San Juan" },
+  { src: "/photos/playa-buye-1.webp", blur: "data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAQCdASoQAAwAA4BaJZgCdAD8uycIJEAA+9IoKRURRb8dPIB0xQ+CkWCPMc/U4ugm8K2nQvTBKQupvkIgrjcKmL8skya8Oz637vq0UcYAAA==", name: "Playa Buyé", town: "Cabo Rojo" },
+  { src: "/photos/bosque-estatal-de-toro-negro-1.webp", blur: "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoMABAAA4BaJYwAAlj9ozWQAP7xan96l9d0upwDp6WoKfWNke2d56T1Y0s7xmFIK6DM3RFmbJiI98rJYAA=", name: "Toro Negro", town: "Cordillera Central" },
+  { src: "/photos/cueva-del-indio-2.webp", blur: "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwAgCdASoQAAwAA4BaJZACdAEP9Y4FuRsdUAD+W9WLx2NWevBlMraZ6wqNmY/JKaeEG+jc31eQWldP6/TuaH2GWZo2+Vcby52wxV1w4/ZJq/uTj9FZeG8JekGAAAAA", name: "Cueva del Indio", town: "Arecibo" },
+  { src: "/photos/las-salinas-de-cabo-rojo-2.webp", blur: "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAQAgCdASoQAAwAA4BaJaACdAELTpSYYTkAAMtPaIBJYFIMu3hnzZ7Q9PirGY+Ng2Pj0+cXBDt6w1Ikkuh9q6g+csZdnYLkH5mGmsVr7guNuhwAAAA=", name: "Las Salinas", town: "Cabo Rojo" },
+  { src: "/photos/faro-de-punta-tuna-1.webp", blur: "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAAsAA4BaJbACdAEQ7LOu9zvAAPjO0zmxD3NRy8JCCyQihYTKXVVLGRN5Oc1K6/ZnkGJgwiyp/vGK+Jobefsp1WY6MYAA", name: "Punta Tuna", town: "Maunabo" },
+  { src: "/photos/playa-puerto-nuevo-1.webp", blur: "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAwAgCdASoQAAkAA4BaJbACdH8AF/wx1pywAAD+w4VyVMe2zMGgPtJLL7ZHCYcrsa7EFKh6NYu8rVE4s1AAAA==", name: "Puerto Nuevo", town: "Vega Baja" },
+  { src: "/photos/lago-dos-bocas-1.webp", blur: "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADwAQCdASoQAAwAA4BaJQBOgB9OVpkg2gAA/urJWAlHbseYoeRg/+ft7roXPn8uX0T4u1jaXJpHYJFdvN27vR9yVJE2kZCEzvzNp+AA", name: "Lago Dos Bocas", town: "Utuado" },
+  { src: "/photos/balneario-de-boqueron-1.webp", blur: "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAQCdASoQAAsAA4BaJbACdAC9idl64TAA/ubyLLHu1uNO7ePf9jmDMHZu/r8wZOcTJ/Huh3OGtyO44Sh2zHRDYotny9Tlw3apdf9sU1EJGdetC3iwU+WTTQkWAAAA", name: "Boquerón", town: "Cabo Rojo" },
+  { src: "/photos/crash-boat-beach-2.webp", blur: "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAADQAQCdASoQAAwAA4BaJbACdAENNzdrEADxgs0DZgp9YM/+1A7zEe4/i7sRDzMd7lqkyuAA", name: "Crash Boat", town: "Aguadilla" },
 ];

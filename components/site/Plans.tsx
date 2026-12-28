@@ -111,7 +111,7 @@ function Preview({ lang, plan, name }: { lang: Lang; plan: PlanId; name: string 
   const biz = <strong data-biz className="block truncate font-semibold leading-tight">{name}</strong>;
   const where = <span className="block text-[0.75rem] text-soft">{t.category} · {t.town}</span>;
   const photo = (n: number, cls: string) => (
-    <Image src={`/app/spot-${n}.webp`} alt="" width={640} height={960} sizes="300px" className={`object-cover ${cls}`} />
+    <Image src={`/app/spot-${n}.webp`} alt="" width={640} height={960} sizes="300px" loading="eager" className={`object-cover ${cls}`} />
   );
 
   return (

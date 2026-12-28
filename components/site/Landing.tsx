@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { copy, href, type Lang } from "@/lib/copy";
-import { places } from "@/lib/places";
 import { Footer, Nav } from "./Chrome";
 import Motion from "./Motion";
 import Opening from "./Opening";
+import PhotoStrip from "./PhotoStrip";
 import Plans from "./Plans";
 import Scene from "./Scene";
 import { AskScreen, GuideScreen, ReelsScreen } from "./Screens";
@@ -11,21 +11,6 @@ import WaitlistForm from "./WaitlistForm";
 
 const wrap = "mx-auto max-w-6xl px-5 md:px-8";
 const h2 = "text-[2.5rem] md:text-[3.5rem]";
-
-function PhotoStrip({ hidden = false }: { hidden?: boolean }) {
-  return (
-    <ul className="flex shrink-0 gap-4 pr-4" aria-hidden={hidden || undefined}>
-      {places.map((p) => (
-        <li key={p.src} className="relative h-56 w-72 shrink-0 overflow-hidden rounded-3xl md:h-72 md:w-96">
-          <Image src={p.src} alt={hidden ? "" : `${p.name}, ${p.town}`} fill sizes="(min-width: 768px) 384px, 288px" className="object-cover" />
-          <span aria-hidden="true" className="absolute bottom-3 left-3 rounded-full bg-sand px-3 py-1 text-[0.875rem] font-semibold">
-            {p.name} <span className="font-normal text-soft">{p.town}</span>
-          </span>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 function Ticket({ who, big, unit, body, tone }: { who: string; big: string; unit: string; body: string; tone: string }) {
   return (
@@ -65,14 +50,7 @@ export default function Landing({ lang }: { lang: Lang }) {
 
         {/* Real places */}
         <section className="py-12 md:py-16">
-          <p className={`${wrap} mb-6 font-semibold text-green-text`}>{t.places.label}</p>
-          {/* Focusable, so keyboard users can pause it and scroll it */}
-          <div data-strip className="strip-wrap overflow-hidden" tabIndex={0} role="group" aria-label={t.places.label}>
-            <div className="strip flex w-max">
-              <PhotoStrip />
-              <PhotoStrip hidden />
-            </div>
-          </div>
+          <PhotoStrip lang={lang} />
         </section>
 
         {/* The app, working */}

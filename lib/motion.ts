@@ -11,7 +11,6 @@ import SplitText from "gsap/SplitText";
  *   data-tilt    phone that swings flat as it arrives
  *   data-ticket  offer ticket that drops in
  *   data-route   the dashed line that draws as you scroll
- *   data-strip   photo strip that leans with the scroll speed
  * Nothing runs for people who ask for less motion.
  */
 export function startMotion() {
@@ -77,19 +76,6 @@ export function startMotion() {
         ease: "none",
         scrollTrigger: { trigger: el, start: "top 70%", end: "bottom 65%", scrub: 0.6 },
       });
-    });
-
-    all("[data-strip]").forEach((el) => {
-      const lean = gsap.quickTo(el, "skewX", { duration: 0.5, ease: "power3" });
-      ScrollTrigger.create({
-        trigger: el,
-        start: "top bottom",
-        end: "bottom top",
-        onUpdate: (st) => lean(gsap.utils.clamp(-7, 7, st.getVelocity() / -260)),
-      });
-      const settle = () => void lean(0);
-      ScrollTrigger.addEventListener("scrollEnd", settle);
-      cleanup.push(() => ScrollTrigger.removeEventListener("scrollEnd", settle));
     });
 
     return () => cleanup.forEach((f) => f());
