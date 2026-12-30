@@ -72,7 +72,8 @@ export async function POST(req: Request) {
       signal: AbortSignal.timeout(8000),
     });
 
-  const welcomeKey = process.env.RESEND_API_KEY;
+  // Saved in Vercel as "Resend_API_Key".
+  const welcomeKey = (process.env.RESEND_API_KEY ?? process.env.Resend_API_Key)?.trim();
 
   try {
     // Only someone who was never on the list gets the welcome email.

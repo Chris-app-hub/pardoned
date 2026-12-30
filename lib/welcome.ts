@@ -2,7 +2,7 @@ import { CONTACT_EMAIL, OFFER } from "./offer";
 
 /**
  * The email people get right after they join the waitlist, sent with Resend.
- * It only goes out when RESEND_API_KEY is set in Vercel. Mailchimp still keeps
+ * It only goes out when the Resend key is set in Vercel. Mailchimp still keeps
  * the list. Nothing the person typed is put in it, so nobody can use the form
  * to send their own words to a stranger.
  */
