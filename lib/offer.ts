@@ -16,6 +16,6 @@ export const OFFER: {
   businessPlans: { semilla: null, local: "$29", vecino: "$79" },
 };
 
-export const CONTACT_EMAIL = "christian@padonde.co";
+export const CONTACT_EMAIL = "info@padonde.co";
 /** Shown on the privacy and terms pages. Update when their text changes. */
-export const LEGAL_UPDATED = { en: "December 28, 2026", es: "28 de diciembre de 2026" } as const;
+export const LEGAL_UPDATED = { en: "December 30, 2026", es: "30 de diciembre de 2026" } as const;
