@@ -8,7 +8,7 @@ import { CONTACT_EMAIL, OFFER } from "./offer";
  */
 type Who = "traveler" | "business";
 type Lang = "en" | "es";
-interface Text { subject: string; title: string; body: string[]; sign: string; why: string; leave: string }
+interface Text { subject: string; title: string; body: string[]; share?: string; sign: string; why: string; leave: string }
 
 const T = OFFER.travelerFreeMonths;
 const B = OFFER.businessFreeMonths;
@@ -22,8 +22,9 @@ const TEXT: Record<Lang, Record<Who, Text>> = {
       title: "You're in.",
       body: [
         `Thanks for joining PaDonde, the Puerto Rico guide made in Puerto Rico. When we launch, you get ${en(T)} of the paid plan free.`,
-        "Coming to the island soon? Reply to this email with your dates, your budget and what you like: beach, food, adventure or doing nothing. We'll answer with ideas.",
+        "We'll email you when it's ready. Until then, forward this email to the friend who always asks \"so, where are we going?\"",
       ],
+      share: "See PaDonde",
       sign: "The PaDonde team",
       why: "You got this email because someone joined the waitlist at padonde.co with this address.",
       leave: "Leave the list",
@@ -33,7 +34,7 @@ const TEXT: Record<Lang, Record<Who, Text>> = {
       title: "Your business is on the list.",
       body: [
         `Thanks for signing up. If you choose the Local or Vecino plan when we launch, your first ${B === 1 ? "month is" : `${en(B)} are`} free.`,
-        "We want your page to look right from day one. Reply with the best day and time to talk, and tell us the one thing you wish customers knew before they arrive.",
+        "We'll email you when it's time to set up your page. To be ready, keep these at hand: 5 good photos, your menu or prices, and your hours.",
       ],
       sign: "The PaDonde team",
       why: "You got this email because someone joined the waitlist at padonde.co with this address.",
@@ -46,8 +47,9 @@ const TEXT: Record<Lang, Record<Who, Text>> = {
       title: "Ya estás adentro.",
       body: [
         `Gracias por unirte a PaDonde, la guía de Puerto Rico hecha en Puerto Rico. Cuando lancemos, tienes ${es(T)} gratis del plan pago.`,
-        "¿Tienes un viaje o un fin de semana por la isla? Contesta este email con tus fechas, tu presupuesto y lo que te gusta: playa, comida, aventura o no hacer nada. Te contestamos con ideas.",
+        "Te avisamos por email cuando esté lista. Mientras tanto, reenvíale este email a esa persona que siempre pregunta \"¿pa' dónde vamos?\"",
       ],
+      share: "Ver PaDonde",
       sign: "El equipo de PaDonde",
       why: "Te llegó este email porque alguien se unió a la lista en padonde.co con esta dirección.",
       leave: "Salir de la lista",
@@ -57,7 +59,7 @@ const TEXT: Record<Lang, Record<Who, Text>> = {
       title: "Tu negocio está en la lista.",
       body: [
         `Gracias por anotarte. Si escoges el plan Local o Vecino cuando lancemos, ${B === 1 ? "tu primer mes es" : `tus primeros ${es(B)} son`} gratis.`,
-        "Queremos que tu página salga bien desde el primer día. Contesta con el mejor día y hora para hablar, y dinos qué te gustaría que los clientes supieran antes de llegar.",
+        "Te avisamos por email cuando toque montar tu página. Para estar listo, ten a la mano: 5 buenas fotos, tu menú o precios y tu horario.",
       ],
       sign: "El equipo de PaDonde",
       why: "Te llegó este email porque alguien se unió a la lista en padonde.co con esta dirección.",
@@ -68,6 +70,9 @@ const TEXT: Record<Lang, Record<Who, Text>> = {
 
 /** Mailchimp's own page to leave the list. */
 const LEAVE = "https://padonde.us11.list-manage.com/unsubscribe?u=77b24856b083ae3fecd63939b&id=92f9c07dbe";
+
+/** Friends who join from here are tagged from-friend in Mailchimp. */
+const SHARE: Record<Lang, string> = { en: "https://padonde.co/?utm_source=friend", es: "https://padonde.co/es?utm_source=friend" };
 
 export function welcomeEmail(who: Who, lang: Lang) {
   const t = TEXT[lang][who];
@@ -80,11 +85,12 @@ export function welcomeEmail(who: Who, lang: Lang) {
 <tr><td style="background:#ffffff;border-radius:24px;padding:32px 28px 14px">
 <h1 style="margin:0 0 18px;font-size:28px;line-height:1.2;color:#1A1A18">${t.title}</h1>
 ${t.body.map(p).join("\n")}
+${t.share ? `<p style="margin:0 0 24px"><a href="${SHARE[lang]}" style="display:inline-block;background:#15805D;color:#ffffff;text-decoration:none;font-size:17px;font-weight:600;padding:13px 24px;border-radius:999px">${t.share}</a></p>` : ""}
 ${p(t.sign)}
 </td></tr>
 <tr><td style="padding:20px 8px 0;font-size:14px;line-height:1.5;color:#5C5C57">${t.why} <a href="${LEAVE.replace(/&/g, "&amp;")}" style="color:#0F6B4D">${t.leave}</a></td></tr>
 </table></td></tr></table></body></html>`;
-  const text = [t.title, ...t.body, t.sign, `${t.why} ${t.leave}: ${LEAVE}`].join("\n\n");
+  const text = [t.title, ...t.body, ...(t.share ? [`${t.share}: ${SHARE[lang]}`] : []), t.sign, `${t.why} ${t.leave}: ${LEAVE}`].join("\n\n");
   return { subject: t.subject, html, text };
 }
 
