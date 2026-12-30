@@ -39,7 +39,7 @@ const privacyEn: LegalDoc = {
       "To tell you when PaDonde launches, send you news about it, give you your free months and, if you have a business, talk to you about your listing.",
     ] },
     { heading: "Who we share it with", body: [
-      "Mailchimp (Intuit) keeps the waitlist and sends our emails. Vercel hosts this website and counts its visits. Zoho handles the emails you write to us. They handle this information to give us their service, and they may store it in the United States or other countries.",
+      "Mailchimp (Intuit) keeps the waitlist and sends our news. Resend sends the welcome email when you join. Vercel hosts this website and counts its visits. Zoho handles the emails you write to us. They handle this information to give us their service, and they may store it in the United States or other countries.",
       "We do not sell or rent your information. We would share it with authorities only when the law requires it.",
     ] },
     { heading: "See, correct or delete your information", body: [
@@ -77,7 +77,7 @@ const privacyEs: LegalDoc = {
       "Para avisarte cuando lance PaDonde, enviarte noticias sobre PaDonde, darte tus meses gratis y, si tienes un negocio, hablar contigo sobre tu página.",
     ] },
     { heading: "Con quién la compartimos", body: [
-      "Mailchimp (Intuit) guarda la lista y envía nuestros emails. Vercel aloja esta página y cuenta sus visitas. Zoho maneja los emails que nos escribes. Manejan esta información para darnos su servicio y pueden guardarla en Estados Unidos u otros países.",
+      "Mailchimp (Intuit) guarda la lista y envía nuestras noticias. Resend envía el email de bienvenida cuando te unes. Vercel aloja esta página y cuenta sus visitas. Zoho maneja los emails que nos escribes. Manejan esta información para darnos su servicio y pueden guardarla en Estados Unidos u otros países.",
       "No vendemos ni alquilamos tu información. Solo la compartiríamos con las autoridades cuando la ley lo exija.",
     ] },
     { heading: "Ver, corregir o borrar tu información", body: [

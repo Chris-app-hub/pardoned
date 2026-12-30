@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { visitorIp, waitFor } from "@/lib/limit";
 import { PLAN_IDS } from "@/lib/offer";
 import { isSource } from "@/lib/source";
+import { sendWelcome } from "@/lib/welcome";
 
 /**
  * Waitlist signup. Saves the person in Mailchimp with tags, so the launch
@@ -10,6 +11,8 @@ import { isSource } from "@/lib/source";
  *   waitlist + traveler | business + lang-en | lang-es
  *   + from-instagram | from-tiktok | ... (see lib/source.ts)
  *   + plan-semilla | plan-local | plan-vecino when a business picked one
+ *
+ * New people also get a welcome email (see lib/welcome.ts).
  *
  * Errors go back as a short code. Mailchimp's own message is only logged,
  * and never with the person's email.
@@ -69,7 +72,14 @@ export async function POST(req: Request) {
       signal: AbortSignal.timeout(8000),
     });
 
+  const welcomeKey = process.env.RESEND_API_KEY;
+
   try {
+    // Only someone who was never on the list gets the welcome email.
+    const isNew = welcomeKey
+      ? await fetch(`${member}?fields=status`, { headers: { Authorization: `apikey ${apiKey}` }, signal: AbortSignal.timeout(4000) }).then((r) => r.status === 404, () => false)
+      : false;
+
     // Creates new people and leaves existing ones as they are.
     let res = await call(member, "PUT", {
       email_address: email,
@@ -107,6 +117,13 @@ export async function POST(req: Request) {
       if (r.status === "rejected" || !r.value.ok) {
         console.error("waitlist: saved, but a tag or note failed");
       }
+    }
+
+    if (welcomeKey && isNew && data.status === "subscribed") {
+      // They are on the list either way, so a failed email is logged, not shown.
+      await sendWelcome(welcomeKey, email, id, type, lang).catch((e) =>
+        console.error("waitlist: saved, but the welcome email failed", e instanceof Error ? e.message : "unknown"),
+      );
     }
 
     return NextResponse.json({ success: true, confirm: data.status === "pending" });
