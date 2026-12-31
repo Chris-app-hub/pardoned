@@ -58,7 +58,6 @@ const en = {
     play: "Play animation",
     pause: "Pause animation",
     tag: "Preview, still being built",
-    soon: "preview",
     items: [
       {
         id: "ask",
@@ -74,7 +73,7 @@ const en = {
         quote: "I want a road trip to Fajardo, but I know nothing about Fajardo.",
         name: "Your guide to any town",
         body: "Tell it the town and how many days you have. You get a full plan: where to start, where to eat and what to do at night.",
-        alt: "Preview: a one-day Fajardo guide with a beach, lunch at the kioskos and a bio bay kayak at night.",
+        alt: "Preview: a one-day Fajardo guide with two beaches, a seafood lunch in Las Croabas and a bio bay kayak at night.",
       },
       {
         id: "reels",
@@ -88,15 +87,15 @@ const en = {
     ask: {
       me: "We got to the restaurant and there are no tables. We're in Old San Juan and we're hungry.",
       reply: "Breathe. These are close to you. Call before you walk over.",
-      places: [["El Jibarito", "Criollo kitchen"], ["Barrachina", "Courtyard dining"], ["Casa Cortés ChocoBar", "Chocolate menu"]],
+      places: [["El Jibarito", "Criollo kitchen"], ["Barrachina", "Courtyard dining"], ["Chocobar Cortés", "Chocolate menu"]],
       input: "What's going on?",
     },
     guide: {
       kicker: "Your guide",
       title: "One day in Fajardo",
-      drive: "About 1 hour by car from San Juan",
-      stops: [["9:00", "Seven Seas beach", "Calm water near Las Croabas"], ["12:30", "Luquillo kioskos", "Lunch by the beach"], ["15:00", "La Monserrate beach", "Shade and lifeguards"], ["19:00", "Bio bay by kayak", "Leaves from Las Croabas"]],
-      tip: "Book the kayak before you leave home.",
+      drive: "1 hour by car from San Juan",
+      stops: [["9:00", "Seven Seas beach", "Calm water and shade"], ["12:30", "El Bohío", "Seafood lunch"], ["15:00", "Playa Colorá", "Short hike to get there"], ["19:00", "Bio bay by kayak", "Leaves from Las Croabas"]],
+      tip: "Book the kayak before you go.",
       save: "Save trip",
     },
     reels: {
@@ -264,7 +263,6 @@ const es: Copy = {
     play: "Reproducir animación",
     pause: "Pausar animación",
     tag: "Vista previa, todavía en construcción",
-    soon: "vista previa",
     items: [
       {
         id: "ask",
@@ -280,7 +278,7 @@ const es: Copy = {
         quote: "Quiero un road trip a Fajardo, pero no sé nada de Fajardo.",
         name: "Tu guía de cualquier pueblo",
         body: "Dile el pueblo y cuántos días tienes. Te sale el plan completo: por dónde empezar, dónde comer y qué hacer de noche.",
-        alt: "Vista previa: una guía de un día en Fajardo con playa, almuerzo en los kioskos y kayak en la bahía bioluminiscente de noche.",
+        alt: "Vista previa: una guía de un día en Fajardo con dos playas, almuerzo de mariscos en Las Croabas y kayak en la bahía bioluminiscente de noche.",
       },
       {
         id: "reels",
@@ -294,15 +292,15 @@ const es: Copy = {
     ask: {
       me: "Llegamos al restaurante y no hay mesa. Estamos en el Viejo San Juan y tenemos hambre.",
       reply: "Respira. Estos te quedan cerca. Llama antes de caminar hasta allá.",
-      places: [["El Jibarito", "Cocina criolla"], ["Barrachina", "Comida en el patio"], ["Casa Cortés ChocoBar", "Menú con chocolate"]],
+      places: [["El Jibarito", "Cocina criolla"], ["Barrachina", "Comida en el patio"], ["Chocobar Cortés", "Menú con chocolate"]],
       input: "¿Qué pasó?",
     },
     guide: {
       kicker: "Tu guía",
       title: "Un día en Fajardo",
-      drive: "Como 1 hora en carro desde San Juan",
-      stops: [["9:00", "Playa Seven Seas", "Agua tranquila cerca de Las Croabas"], ["12:30", "Kioskos de Luquillo", "Almuerzo al lado de la playa"], ["15:00", "Playa La Monserrate", "Sombra y salvavidas"], ["19:00", "Bahía bio en kayak", "Sale de Las Croabas"]],
-      tip: "Reserva el kayak antes de salir de casa.",
+      drive: "A 1 hora de San Juan en carro",
+      stops: [["9:00", "Playa Seven Seas", "Agua tranquila y sombra"], ["12:30", "El Bohío", "Almuerzo de mariscos"], ["15:00", "Playa Colorá", "Se llega caminando"], ["19:00", "Bahía bio en kayak", "Sale de Las Croabas"]],
+      tip: "Reserva el kayak antes de ir.",
       save: "Guardar viaje",
     },
     reels: {

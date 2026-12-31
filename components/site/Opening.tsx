@@ -12,11 +12,10 @@ const photos = [
   { src: "cueva-del-indio-2", x: "min(26vw, 360px)", y: "35svh", r: "-6deg", z: 36, cls: "hidden w-44 md:block" },
 ];
 
-function Side({ label, side, children }: { label: string; side: -1 | 1; children: React.ReactNode }) {
+function Side({ side, children }: { side: -1 | 1; children: React.ReactNode }) {
   return (
     <div className="open-phone side" aria-hidden="true" style={{ "--s": side } as React.CSSProperties}>
       <Device over={side === 1}>{children}</Device>
-      <p className="absolute -top-14 left-1/2 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-[1rem] font-semibold shadow-md md:block">{label}</p>
     </div>
   );
 }
@@ -24,7 +23,6 @@ function Side({ label, side, children }: { label: string; side: -1 | 1; children
 /** First screen: the phone stands up as you scroll, then two more fan out behind it. */
 export default function Opening({ lang }: { lang: Lang }) {
   const t = copy[lang];
-  const d = t.demos;
   const float = (key: string, i: number, x: string, y: string, r: string, z: number, cls: string, child: React.ReactNode) => (
     <div key={key} className={`float ${cls}`} style={{ "--i": i, "--x": x, "--y": y, "--r": r, "--z": z } as React.CSSProperties}>
       <div><div>{child}</div></div>
@@ -71,8 +69,8 @@ export default function Opening({ lang }: { lang: Lang }) {
           </span>
         )}
 
-        <Side label={`${d.items[0].label} (${d.soon})`} side={-1}><AskScreen lang={lang} /></Side>
-        <Side label={`${d.items[2].label} (${d.soon})`} side={1}><ReelsScreen lang={lang} /></Side>
+        <Side side={-1}><AskScreen lang={lang} /></Side>
+        <Side side={1}><ReelsScreen lang={lang} /></Side>
         <div className="open-phone mid">
           <div className="enter">
             <Phone video={`trip-${lang}`} alt={t.hero.phoneAlt} play={t.hero.phonePlay} pause={t.hero.phonePause} />
