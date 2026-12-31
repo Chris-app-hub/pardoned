@@ -12,7 +12,8 @@ import { sendWelcome } from "@/lib/welcome";
  *   + from-instagram | from-tiktok | ... (see lib/source.ts)
  *   + plan-semilla | plan-local | plan-vecino when a business picked one
  *
- * New people also get a welcome email (see lib/welcome.ts).
+ * Everyone gets the welcome email once (see lib/welcome.ts). After it is sent
+ * the person gets the tag "welcomed", so joining again never sends another.
  *
  * Errors go back as a short code. Mailchimp's own message is only logged,
  * and never with the person's email.
@@ -76,9 +77,16 @@ export async function POST(req: Request) {
   const welcomeKey = (process.env.RESEND_API_KEY ?? process.env.Resend_API_Key)?.trim();
 
   try {
-    // Only someone who was never on the list gets the welcome email.
-    const isNew = welcomeKey
-      ? await fetch(`${member}?fields=status`, { headers: { Authorization: `apikey ${apiKey}` }, signal: AbortSignal.timeout(4000) }).then((r) => r.status === 404, () => false)
+    // Not on the list yet (404), or on it without the "welcomed" tag. If
+    // Mailchimp doesn't answer clearly, send nothing.
+    const needsWelcome = welcomeKey
+      ? await fetch(`${member}?fields=tags`, { headers: { Authorization: `apikey ${apiKey}` }, signal: AbortSignal.timeout(4000) })
+          .then(async (r) => {
+            if (r.status === 404) return true;
+            const tags: unknown = r.ok ? (await r.json())?.tags : null;
+            return Array.isArray(tags) && !tags.some((t) => t?.name === "welcomed");
+          })
+          .catch(() => false)
       : false;
 
     // Creates new people and leaves existing ones as they are.
@@ -120,11 +128,15 @@ export async function POST(req: Request) {
       }
     }
 
-    if (welcomeKey && isNew && data.status === "subscribed") {
+    if (welcomeKey && needsWelcome && data.status === "subscribed") {
       // They are on the list either way, so a failed email is logged, not shown.
-      await sendWelcome(welcomeKey, email, id, type, lang).catch((e) =>
-        console.error("waitlist: saved, but the welcome email failed", e instanceof Error ? e.message : "unknown"),
-      );
+      try {
+        await sendWelcome(welcomeKey, email, id, type, lang);
+        const done = await call(`${member}/tags`, "POST", { tags: [{ name: "welcomed", status: "active" }] });
+        if (!done.ok) console.error("waitlist: welcome email sent, but the welcomed tag failed");
+      } catch (e) {
+        console.error("waitlist: saved, but the welcome email or its tag failed", e instanceof Error ? e.message : "unknown");
+      }
     }
 
     return NextResponse.json({ success: true, confirm: data.status === "pending" });
