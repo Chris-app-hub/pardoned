@@ -195,6 +195,9 @@
 .open-phone { left: 50%; top: calc(50% + 34px); width: var(--w); }
 .open-phone.mid { z-index: 4; }
 .open-phone.side { z-index: 3; }
+/* These sit over the headline before they appear. Never let them catch a tap meant for the Join button. */
+.open-phone.side, .float, .open-back, .open-head { pointer-events: none; }
+.open-head a { pointer-events: auto; }
 .enter { animation: enter 1.3s 0.25s cubic-bezier(0.16, 1, 0.3, 1) both; }
 @keyframes enter { from { opacity: 0; transform: translateY(45svh) scale(0.8); } }
 
