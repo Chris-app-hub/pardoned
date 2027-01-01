@@ -367,3 +367,8 @@
   .stage > .open-phone.mid { transform: translate(-50%, -20px); }
   .stage > .open-phone.side { transform: translate(-50%, -20px) translateX(calc(var(--s) * min(330px, 34vw))) scale(0.86); }
 }
+
+/* The offer next to a form follows the Traveler / Business switch, also after joining */
+.for-business { display: none; }
+[data-join]:is(:has(input[value="business"]:checked), :has([data-joined="business"])) .for-traveler { display: none; }
+[data-join]:is(:has(input[value="business"]:checked), :has([data-joined="business"])) .for-business { display: inline; }

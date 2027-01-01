@@ -26,6 +26,16 @@ function Ticket({ who, big, unit, body, tone }: { who: string; big: string; unit
   );
 }
 
+/** Says one thing to travelers and another to businesses, following the switch in the form of the same [data-join] block. */
+function ByWho({ traveler, business }: { traveler: string; business: string }) {
+  return (
+    <>
+      <span className="for-traveler">{traveler}</span>
+      <span className="for-business">{business}</span>
+    </>
+  );
+}
+
 export default function Landing({ lang }: { lang: Lang }) {
   const t = copy[lang];
   const d = t.demos;
@@ -36,12 +46,12 @@ export default function Landing({ lang }: { lang: Lang }) {
         <Opening lang={lang} />
 
         {/* Join */}
-        <section id="join" className="bg-white py-20 md:py-28">
+        <section id="join" data-join className="bg-white py-20 md:py-28">
           <div className={`${wrap} grid items-center gap-10 md:grid-cols-2 md:gap-16`}>
             <div>
               <h2 className={h2} data-words>{t.hero.joinTitle}</h2>
-              <p className="mt-5 max-w-[42ch] text-[1.125rem] text-soft" data-reveal>{t.hero.body}</p>
-              <p className="mt-5 inline-block rounded-2xl bg-mint px-4 py-2 font-semibold text-green-text" data-reveal>{t.hero.offer}</p>
+              <p className="mt-5 max-w-[42ch] text-[1.125rem] text-soft" data-reveal><ByWho traveler={t.hero.body} business={t.hero.bodyBusiness} /></p>
+              <p className="mt-5 inline-block rounded-2xl bg-mint px-4 py-2 font-semibold text-green-text" data-reveal><ByWho traveler={t.hero.offer} business={t.hero.offerBusiness} /></p>
             </div>
             <div className="rounded-3xl bg-sand p-6 md:p-9" data-reveal>
               <WaitlistForm lang={lang} />
@@ -195,9 +205,9 @@ export default function Landing({ lang }: { lang: Lang }) {
         <section className="relative isolate overflow-hidden bg-ink py-24 md:py-32">
           <Image src="/photos/castillo-san-felipe-del-morro-2.webp" alt="" fill sizes="100vw" className="-z-10 object-cover" />
           <div className={wrap}>
-            <div className="max-w-xl rounded-3xl bg-white p-6 md:p-10" data-reveal>
+            <div data-join className="max-w-xl rounded-3xl bg-white p-6 md:p-10" data-reveal>
               <h2 className={h2}>{t.final.title}</h2>
-              <p className="mb-8 mt-4 text-[1.125rem] text-soft">{t.final.body}</p>
+              <p className="mb-8 mt-4 text-[1.125rem] text-soft"><ByWho traveler={t.final.body} business={t.final.bodyBusiness} /></p>
               <WaitlistForm lang={lang} />
             </div>
           </div>

@@ -103,7 +103,7 @@ export default function WaitlistForm({ lang, only, submitLabel, plan, onBusiness
 
   if (status === "done" || status === "confirm") {
     return (
-      <div role="status" className="rise relative w-full max-w-md rounded-3xl bg-mint p-6 text-ink">
+      <div role="status" data-joined={who} className="rise relative w-full max-w-md rounded-3xl bg-mint p-6 text-ink">
         <Burst />
         <p className="font-display text-2xl font-bold tracking-tight">{t.okTitle}</p>
         <p className="mt-2">
